@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEKO Sushi — Reporte Marzo 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root { --bg:#faf5f0;--card:#ffffff;--card-hover:#fff7f2;--border:#e8ddd4;--text:#1a1a1a;--text-muted:#8c7e72;--accent:#E84B1C;--green:#2D8C4E;--blue:#2B6CB0;--purple:#805AD5;--orange:#E84B1C;--cyan:#E84B1C;--red:#C53030; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.container{max-width:1400px;margin:0 auto;padding:20px}
+.header{text-align:center;padding:50px 20px 40px;margin-bottom:30px;background:var(--accent);border-radius:20px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30z' fill='none' stroke='rgba(255,255,255,0.08)' stroke-width='1'/%3E%3C/svg%3E");opacity:0.5}
+.header h1{font-size:2.8rem;font-weight:800;letter-spacing:2px;color:#fff;position:relative}.header h1 span{color:#fff}
+.header .subtitle{color:rgba(255,255,255,0.85);font-size:1rem;margin-top:8px;position:relative}
+.header .period{display:inline-block;background:rgba(0,0,0,0.15);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:6px 18px;margin-top:12px;font-size:0.85rem;color:rgba(255,255,255,0.9);position:relative}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:30px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;transition:all 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.kpi:hover{box-shadow:0 4px 12px rgba(232,75,28,0.08)}.kpi .label{font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.7px}
+.kpi .value{font-size:1.6rem;font-weight:700;margin-top:4px;color:var(--text)}.kpi .sub{font-size:0.8rem;color:var(--text-muted);margin-top:2px}
+.kpi.highlight{border-color:var(--accent);border-width:2px}
+.section{margin-bottom:35px}.section-title{font-size:1.2rem;font-weight:700;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--accent);display:flex;align-items:center;gap:8px;color:var(--text)}
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(450px,1fr));gap:20px;margin-bottom:20px}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.chart-card h3{font-size:0.9rem;color:var(--text-muted);margin-bottom:12px}.chart-card canvas{max-height:280px}
+table{width:100%;border-collapse:collapse;font-size:0.85rem}
+th{text-align:left;padding:10px 12px;color:var(--text-muted);font-weight:600;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.5px;border-bottom:2px solid var(--accent);background:var(--card)}
+td{padding:10px 12px;border-bottom:1px solid var(--border)}tr:hover{background:var(--card-hover)}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:0.75rem;font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums}.good{color:var(--green)}.warn{color:var(--orange)}.bad{color:var(--accent)}
+.tabs{display:flex;gap:4px;margin-bottom:16px}.tab{padding:8px 16px;border-radius:8px;cursor:pointer;font-size:0.85rem;background:var(--card);border:1px solid var(--border);color:var(--text-muted);transition:all 0.2s}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}.tab:hover:not(.active){background:var(--card-hover);color:var(--text)}
+.tab-content{display:none}.tab-content.active{display:block}
+.creative-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.creative-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform 0.2s}
+.creative-card:hover{transform:translateY(-2px)}.creative-card img{width:100%;height:160px;object-fit:cover}
+.creative-card .info{padding:14px}.creative-card .info h4{font-size:0.85rem;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.creative-card .metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.creative-card .metric{font-size:0.75rem}.creative-card .metric .mv{font-weight:600;font-size:0.9rem}
+.insight-box{background:linear-gradient(135deg,#fff8f5,#fff);border:1px solid #f0d9cc;border-left:4px solid var(--accent);border-radius:12px;padding:24px;margin-top:20px}
+.insight-box h3{color:var(--accent);margin-bottom:14px}.insight-box ul{list-style:none;padding:0}
+.insight-box li{padding:8px 0;border-bottom:1px solid var(--border);color:var(--text);font-size:0.9rem}.insight-box li:last-child{border:none}
+.insight-box li strong{color:var(--green)}
+.funnel{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0}
+.funnel-step{text-align:center;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px;min-width:120px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.funnel-step .fv{font-size:1.4rem;font-weight:700;color:var(--text)}.funnel-step .fl{font-size:0.7rem;color:var(--text-muted);text-transform:uppercase}
+.funnel-arrow{color:var(--text-muted);font-size:1.2rem}.funnel-rate{font-size:0.7rem;color:var(--accent);text-align:center}
+@media(max-width:768px){.chart-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}.kpi .value{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <h1><span>NEKO</span> Sushi</h1>
+  <p class="subtitle">Reporte de Performance — Meta Ads</p>
+  <div class="period">1 — 31 de Marzo 2026</div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi highlight"><div class="label">Inversión Total</div><div class="value">$762,392</div><div class="sub">ARS</div></div>
+  <div class="kpi"><div class="label">Alcance</div><div class="value">289,633</div><div class="sub">Personas únicas</div></div>
+  <div class="kpi"><div class="label">Clicks al link</div><div class="value">6,525</div><div class="sub">CTR: 1.75% · CPC: $117</div></div>
+  <div class="kpi"><div class="label">Pedidos Delivery</div><div class="value">188</div><div class="sub">Revenue: $10,821,470</div></div>
+  <div class="kpi"><div class="label">Reservas</div><div class="value">24</div><div class="sub">Evento "Programar"</div></div>
+  <div class="kpi"><div class="label">Facturación Delivery</div><div class="value">$10,814,870</div><div class="sub">Ticket promedio: $66,349</div></div>
+  <div class="kpi"><div class="label">ROAS Delivery</div><div class="value">14.2x</div><div class="sub">Revenue / Inversión</div></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Funnel de Conversión — Delivery</div>
+  <div class="funnel">
+    <div class="funnel-step"><div class="fv">373,092</div><div class="fl">Impresiones</div></div>
+    <div><div class="funnel-arrow">→</div><div class="funnel-rate">0.4%</div></div>
+    <div class="funnel-step"><div class="fv">1,661</div><div class="fl">Landing Page</div></div>
+    <div><div class="funnel-arrow">→</div><div class="funnel-rate">60.5%</div></div>
+    <div class="funnel-step"><div class="fv">1,005</div><div class="fl">Add to Cart</div></div>
+    <div><div class="funnel-arrow">→</div><div class="funnel-rate">27.5%</div></div>
+    <div class="funnel-step"><div class="fv">276</div><div class="fl">Checkout</div></div>
+    <div><div class="funnel-arrow">→</div><div class="funnel-rate">68.1%</div></div>
+    <div class="funnel-step" style="border-color:var(--green)"><div class="fv good">188</div><div class="fl">Compras</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Evolución Diaria</div>
+  <div class="chart-grid">
+    <div class="chart-card"><h3>Inversión diaria por campaña</h3><canvas id="chartSpend"></canvas></div>
+    <div class="chart-card"><h3>Resultados diarios (Compras + Reservas)</h3><canvas id="chartResults"></canvas></div>
+    <div class="chart-card"><h3>CPM diario por campaña</h3><canvas id="chartCPM"></canvas></div>
+    <div class="chart-card"><h3>CTR diario por campaña</h3><canvas id="chartCTR"></canvas></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Performance por Día de Semana y Semana</div>
+  <div class="chart-grid">
+    <div class="chart-card"><h3>Gasto promedio por día de semana</h3><canvas id="chartDOW"></canvas></div>
+    <div class="chart-card"><h3>Evolución semanal</h3><canvas id="chartWeekly"></canvas></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Detalle por Campaña</div>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Campaña</th><th>Objetivo</th><th class="num">Inversión</th><th class="num">Impresiones</th><th class="num">CPM</th><th class="num">CTR</th><th class="num">Resultado</th><th class="num">Costo/Resultado</th><th class="num">ROAS</th></tr></thead>
+    <tbody><tr>
+        <td><span class="tag" style="background:#FF6B6B30;color:#FF6B6B">Reservas</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem">Reservas (Programar)</td>
+        <td class="num">$377,779</td><td class="num">137,181</td>
+        <td class="num">$2,754</td><td class="num">0.79%</td>
+        <td class="num">24 reservas</td><td class="num">$15,741</td><td class="num">—</td></tr><tr>
+        <td><span class="tag" style="background:#4ECDC430;color:#4ECDC4">Tráfico</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem">Tráfico a IG</td>
+        <td class="num">$91,572</td><td class="num">79,075</td>
+        <td class="num">$1,158</td><td class="num">6.28%</td>
+        <td class="num">4,967 clicks</td><td class="num">$18</td><td class="num">—</td></tr><tr>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem">Ventas Delivery</td>
+        <td class="num">$293,041</td><td class="num">156,836</td>
+        <td class="num">$1,868</td><td class="num">0.31%</td>
+        <td class="num">163 compras</td><td class="num">$1,798</td><td class="num">36.9x</td></tr></tbody></table></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Performance por Ubicación (Conjunto de anuncios)</div>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Conjunto</th><th>Campaña</th><th class="num">Inversión</th><th class="num">Alcance</th><th class="num">CPM</th><th class="num">CTR</th><th class="num">CPC</th><th class="num">Resultado</th><th class="num">Costo/Res</th><th class="num">ROAS</th></tr></thead>
+    <tbody><tr>
+        <td><strong>BELGRANO | BROAD</strong></td>
+        <td><span class="tag" style="background:#FF6B6B30;color:#FF6B6B">Reservas</span></td>
+        <td class="num">$173,592</td><td class="num">54,354</td>
+        <td class="num">$2,540</td><td class="num">0.75%</td>
+        <td class="num">$338</td><td class="num">17</td>
+        <td class="num">$10,211</td><td class="num">0.0x</td></tr><tr>
+        <td><strong>DEVOTO | BROAD</strong></td>
+        <td><span class="tag" style="background:#FF6B6B30;color:#FF6B6B">Reservas</span></td>
+        <td class="num">$162,083</td><td class="num">46,134</td>
+        <td class="num">$2,925</td><td class="num">0.81%</td>
+        <td class="num">$363</td><td class="num">8</td>
+        <td class="num">$20,260</td><td class="num">0.0x</td></tr><tr>
+        <td><strong>V CRESPO | BROAD | 14.01</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$141,334</td><td class="num">51,794</td>
+        <td class="num">$1,903</td><td class="num">0.34%</td>
+        <td class="num">$552</td><td class="num">83</td>
+        <td class="num">$1,703</td><td class="num">36.1x</td></tr><tr>
+        <td><strong>BELGRANO | BROAD | 14.01</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$126,106</td><td class="num">42,425</td>
+        <td class="num">$1,854</td><td class="num">0.26%</td>
+        <td class="num">$708</td><td class="num">77</td>
+        <td class="num">$1,638</td><td class="num">43.2x</td></tr><tr>
+        <td><strong>BROAD</strong></td>
+        <td><span class="tag" style="background:#4ECDC430;color:#4ECDC4">Tráfico</span></td>
+        <td class="num">$91,572</td><td class="num">75,793</td>
+        <td class="num">$1,158</td><td class="num">6.28%</td>
+        <td class="num">$18</td><td class="num">—</td>
+        <td class="num">—</td><td class="num">—</td></tr><tr>
+        <td><strong>V CRESPO | BROAD</strong></td>
+        <td><span class="tag" style="background:#FF6B6B30;color:#FF6B6B">Reservas</span></td>
+        <td class="num">$42,103</td><td class="num">11,494</td>
+        <td class="num">$3,136</td><td class="num">0.86%</td>
+        <td class="num">$363</td><td class="num">—</td>
+        <td class="num">—</td><td class="num">—</td></tr><tr>
+        <td><strong>DEVOTO  | BROAD | 14.01</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$25,600</td><td class="num">7,639</td>
+        <td class="num">$1,760</td><td class="num">0.32%</td>
+        <td class="num">$545</td><td class="num">3</td>
+        <td class="num">$8,533</td><td class="num">10.6x</td></tr></tbody></table></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Demografía</div>
+  <div class="chart-grid">
+    <div class="chart-card"><h3>Inversión por edad y género</h3><canvas id="chartDemo"></canvas></div>
+    <div class="chart-card"><h3>Distribución de género</h3><canvas id="chartGender"></canvas></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Performance de Creativos</div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('table')">Tabla</div>
+    <div class="tab" onclick="switchTab('cards')">Cards</div>
+  </div>
+  <div id="tab-table" class="tab-content active">
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Creativo</th><th>Campaña</th><th class="num">Inversión</th><th class="num">CPM</th><th class="num">CTR</th><th class="num">Hook Rate</th><th class="num">Hold Rate</th><th class="num">Resultado</th></tr></thead>
+    <tbody><tr>
+        <td><strong>NEKO006 | VIDEO | UGC SOFIA</strong></td>
+        <td><span class="tag" style="background:#FF6B6B30;color:#FF6B6B">Reservas</span></td>
+        <td class="num">$106,970</td><td class="num">$2,152</td>
+        <td class="num">0.77%</td>
+        <td class="num warn">5.2%</td>
+        <td class="num good">21.5%</td>
+        <td class="num">11</td></tr><tr>
+        <td><strong>NEKO001 | VIDEO | QUERES SUSHI</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$99,760</td><td class="num">$1,909</td>
+        <td class="num">0.26%</td>
+        <td class="num warn">6.2%</td>
+        <td class="num good">19.3%</td>
+        <td class="num">70</td></tr><tr>
+        <td><strong>NEKO010 | VIDEO | ARTE DE LO SIMPLE</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$85,823</td><td class="num">$2,017</td>
+        <td class="num">0.32%</td>
+        <td class="num bad">3.7%</td>
+        <td class="num good">21.2%</td>
+        <td class="num">56</td></tr><tr>
+        <td><strong>NEKO006 | VIDEO | UGC SOFIA</strong></td>
+        <td><span class="tag" style="background:#FF6B6B30;color:#FF6B6B">Reservas</span></td>
+        <td class="num">$75,175</td><td class="num">$2,439</td>
+        <td class="num">0.88%</td>
+        <td class="num warn">5.6%</td>
+        <td class="num good">22.3%</td>
+        <td class="num">4</td></tr><tr>
+        <td><strong>NEKO009 | VIDEO | NORITACOS</strong></td>
+        <td><span class="tag" style="background:#FF6B6B30;color:#FF6B6B">Reservas</span></td>
+        <td class="num">$72,831</td><td class="num">$3,526</td>
+        <td class="num">0.77%</td>
+        <td class="num warn">6.0%</td>
+        <td class="num warn">10.6%</td>
+        <td class="num">2</td></tr><tr>
+        <td><strong>NEKO014 | VIDEO | SIN TACC</strong></td>
+        <td><span class="tag" style="background:#4ECDC430;color:#4ECDC4">Tráfico</span></td>
+        <td class="num">$65,554</td><td class="num">$1,074</td>
+        <td class="num">6.93%</td>
+        <td class="num good">11.7%</td>
+        <td class="num warn">8.6%</td>
+        <td class="num">—</td></tr><tr>
+        <td><strong>NEKO009 | VIDEO | NORITACOS</strong></td>
+        <td><span class="tag" style="background:#FF6B6B30;color:#FF6B6B">Reservas</span></td>
+        <td class="num">$55,105</td><td class="num">$4,271</td>
+        <td class="num">0.77%</td>
+        <td class="num warn">5.5%</td>
+        <td class="num warn">10.9%</td>
+        <td class="num">6</td></tr><tr>
+        <td><strong>NEKO009 | VIDEO | NORITACOS - Copia</strong></td>
+        <td><span class="tag" style="background:#FF6B6B30;color:#FF6B6B">Reservas</span></td>
+        <td class="num">$35,318</td><td class="num">$3,560</td>
+        <td class="num">0.95%</td>
+        <td class="num warn">5.2%</td>
+        <td class="num warn">9.8%</td>
+        <td class="num">—</td></tr><tr>
+        <td><strong>NEKO016 | VIDEO | NORITACOS</strong></td>
+        <td><span class="tag" style="background:#4ECDC430;color:#4ECDC4">Tráfico</span></td>
+        <td class="num">$24,345</td><td class="num">$1,448</td>
+        <td class="num">4.15%</td>
+        <td class="num good">15.5%</td>
+        <td class="num warn">12.3%</td>
+        <td class="num">—</td></tr><tr>
+        <td><strong>NEKO004 | VIDEO | VOZ LOCUTOR</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$22,389</td><td class="num">$1,838</td>
+        <td class="num">0.41%</td>
+        <td class="num warn">4.6%</td>
+        <td class="num good">18.4%</td>
+        <td class="num">17</td></tr><tr>
+        <td><strong>NEKO010 | VIDEO | ARTE DE LO SIMPLE</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$22,004</td><td class="num">$1,794</td>
+        <td class="num">0.30%</td>
+        <td class="num bad">3.6%</td>
+        <td class="num good">20.9%</td>
+        <td class="num">3</td></tr><tr>
+        <td><strong>NEKO003 | PLACA | PIEZAS BARRA</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$16,880</td><td class="num">$1,453</td>
+        <td class="num">0.37%</td>
+        <td class="num bad">0.0%</td>
+        <td class="num bad">0%</td>
+        <td class="num">7</td></tr><tr>
+        <td><strong>NEKO004 | VIDEO | VOZ LOCUTOR</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$16,048</td><td class="num">$1,564</td>
+        <td class="num">0.29%</td>
+        <td class="num bad">3.1%</td>
+        <td class="num good">18.3%</td>
+        <td class="num">7</td></tr><tr>
+        <td><strong>NEKO008 | VIDEO | VINO</strong></td>
+        <td><span class="tag" style="background:#FF6B6B30;color:#FF6B6B">Reservas</span></td>
+        <td class="num">$9,444</td><td class="num">$4,598</td>
+        <td class="num">0.29%</td>
+        <td class="num warn">5.7%</td>
+        <td class="num good">22.9%</td>
+        <td class="num">—</td></tr><tr>
+        <td><strong>NEKO011 | VIDEO | PLAYA</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$9,326</td><td class="num">$2,538</td>
+        <td class="num">0.38%</td>
+        <td class="num bad">3.6%</td>
+        <td class="num good">23.9%</td>
+        <td class="num">2</td></tr><tr>
+        <td><strong>NEKO015 | VIDEO | MEJORES PIEZAS - Copia</strong></td>
+        <td><span class="tag" style="background:#FF6B6B30;color:#FF6B6B">Reservas</span></td>
+        <td class="num">$9,166</td><td class="num">$1,893</td>
+        <td class="num">0.50%</td>
+        <td class="num good">11.2%</td>
+        <td class="num good">18.6%</td>
+        <td class="num">—</td></tr><tr>
+        <td><strong>NEKO002 | VIDEO | CAJA ARMADA</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$4,402</td><td class="num">$1,652</td>
+        <td class="num">0.26%</td>
+        <td class="num good">13.3%</td>
+        <td class="num warn">12.7%</td>
+        <td class="num">—</td></tr><tr>
+        <td><strong>NEKO002 | VIDEO | CAJA ARMADA</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$4,237</td><td class="num">$1,744</td>
+        <td class="num">0.25%</td>
+        <td class="num good">10.4%</td>
+        <td class="num warn">11.9%</td>
+        <td class="num">1</td></tr><tr>
+        <td><strong>NEKO015 | VIDEO | MEJORES PIEZAS</strong></td>
+        <td><span class="tag" style="background:#FF6B6B30;color:#FF6B6B">Reservas</span></td>
+        <td class="num">$3,967</td><td class="num">$2,440</td>
+        <td class="num">0.37%</td>
+        <td class="num warn">6.6%</td>
+        <td class="num good">17.6%</td>
+        <td class="num">2</td></tr><tr>
+        <td><strong>NEKO011 | VIDEO | PLAYA</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$3,653</td><td class="num">$2,460</td>
+        <td class="num">0.27%</td>
+        <td class="num warn">4.4%</td>
+        <td class="num good">24.6%</td>
+        <td class="num">—</td></tr><tr>
+        <td><strong>NEKO006 | VIDEO | UGC SOFIA</strong></td>
+        <td><span class="tag" style="background:#FF6B6B30;color:#FF6B6B">Reservas</span></td>
+        <td class="num">$3,389</td><td class="num">$2,253</td>
+        <td class="num">0.86%</td>
+        <td class="num warn">7.2%</td>
+        <td class="num good">29.4%</td>
+        <td class="num">—</td></tr><tr>
+        <td><strong>NEKO007 | VIDEO | NIKKEI</strong></td>
+        <td><span class="tag" style="background:#FF6B6B30;color:#FF6B6B">Reservas</span></td>
+        <td class="num">$2,689</td><td class="num">$1,506</td>
+        <td class="num">0.50%</td>
+        <td class="num warn">6.0%</td>
+        <td class="num warn">15.0%</td>
+        <td class="num">—</td></tr><tr>
+        <td><strong>NEKO004 | VIDEO | VOZ LOCUTOR</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$2,516</td><td class="num">$1,534</td>
+        <td class="num">0.37%</td>
+        <td class="num bad">3.8%</td>
+        <td class="num warn">12.9%</td>
+        <td class="num">—</td></tr><tr>
+        <td><strong>NEKO001 | VIDEO | QUERES SUSHI</strong></td>
+        <td><span class="tag" style="background:#45B7D130;color:#45B7D1">Delivery</span></td>
+        <td class="num">$2,034</td><td class="num">$1,445</td>
+        <td class="num">0.36%</td>
+        <td class="num warn">6.9%</td>
+        <td class="num good">19.6%</td>
+        <td class="num">—</td></tr><tr>
+        <td><strong>NEKO012 | VIDEO | TRUCHA</strong></td>
+        <td><span class="tag" style="background:#4ECDC430;color:#4ECDC4">Tráfico</span></td>
+        <td class="num">$1,304</td><td class="num">$1,419</td>
+        <td class="num">2.83%</td>
+        <td class="num good">18.9%</td>
+        <td class="num warn">12.1%</td>
+        <td class="num">—</td></tr></tbody></table></div></div>
+  <div id="tab-cards" class="tab-content"><div class="creative-grid"><div class="creative-card">
+      <img src="https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/628898558_906744352002581_2406316621984394841_n.jpg?_nc_cat=100&ccb=1-7&_nc_ohc=qTetkKcvuXsQ7kNvwFH_BeV&_nc_oc=AdogNdp0chrWZ7Z9Pqj-rqwzrNnFZi7RlK_G_REkl5tDB6LO_iOGdXI0jAVFjT7k-8kSKvJaqaPxW_10MFAy4Src&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQE1RAFS5-v4QX6KU49Z_1FV56Tyvy4f_TcYChQego0o4MevrbgymeHav1S1RYE-bGDCST7tG13QAA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af09HVKwVap02J_7aHUGOR-47bBPwAuzqa58alEusHkY8g&oe=69D60BCA" alt="NEKO006 | VIDEO | UGC SOFIA" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO006 | VIDEO | UGC SOFIA</h4>
+        <span class="tag" style="background:#FF6B6B30;color:#FF6B6B;margin-bottom:8px">Reservas</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$106,970</div>Inversión</div>
+          <div class="metric"><div class="mv">$2,152</div>CPM</div>
+          <div class="metric"><div class="mv">0.77%</div>CTR</div>
+          <div class="metric"><div class="mv">5.2%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">21.5%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">11</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/561291950_1337240994857773_1529279863237183673_n.jpg?_nc_cat=101&ccb=1-7&_nc_ohc=M6myhcJOLBwQ7kNvwGW-ANp&_nc_oc=AdpAoyu-iKZ75OMXKJftVrTsWPpt9wf5NP0MwvrE8lXtaXOmvBFKic3B5BBvg6bDfoG8oqR_yIpxRA1NLlI06YNA&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGir1kR8hrzEd4VopQX-EtkE1yQmcC9VDREoPeTtPccotw-egOW08zaHCl-tNa-NcKKkkcH-AHGEg&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af3tydZjCDVUsvZB38gMDETCntr_z6hf_daEC5nAuWucDQ&oe=69D61BF9" alt="NEKO001 | VIDEO | QUERES SUSHI" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO001 | VIDEO | QUERES SUSHI</h4>
+        <span class="tag" style="background:#45B7D130;color:#45B7D1;margin-bottom:8px">Delivery</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$99,760</div>Inversión</div>
+          <div class="metric"><div class="mv">$1,909</div>CPM</div>
+          <div class="metric"><div class="mv">0.26%</div>CTR</div>
+          <div class="metric"><div class="mv">6.2%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">19.3%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">70</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/633403212_1430148398605267_3868004728942505555_n.jpg?_nc_cat=111&ccb=1-7&_nc_ohc=GxL8eVBEtQsQ7kNvwG73UGv&_nc_oc=AdrYNpb51z54dNkkHNZinTCrUCM6_2pKRUyJOrV2i_EfTyJY3bYX2NEQi_yamqeigJBNi5uI1PdkLuPxTNlN9cws&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGjwXmRHLL00ELOMY4txkFTW-jScalXXcJ4J9bTsfpnsuQYjkmy2G9HEOPunVZzEzAaNYccAh7w7Q&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af1naY-5W3O-j2MHo6LPIvmNnuocrV8V7XvpSs-tT7MOoA&oe=69D62D77" alt="NEKO010 | VIDEO | ARTE DE LO SIMPLE" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO010 | VIDEO | ARTE DE LO SIMPLE</h4>
+        <span class="tag" style="background:#45B7D130;color:#45B7D1;margin-bottom:8px">Delivery</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$85,823</div>Inversión</div>
+          <div class="metric"><div class="mv">$2,017</div>CPM</div>
+          <div class="metric"><div class="mv">0.32%</div>CTR</div>
+          <div class="metric"><div class="mv">3.7%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">21.2%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">56</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/628898558_906744352002581_2406316621984394841_n.jpg?_nc_cat=100&ccb=1-7&_nc_ohc=qTetkKcvuXsQ7kNvwFH_BeV&_nc_oc=AdogNdp0chrWZ7Z9Pqj-rqwzrNnFZi7RlK_G_REkl5tDB6LO_iOGdXI0jAVFjT7k-8kSKvJaqaPxW_10MFAy4Src&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGTpqXKbJsd9eGJRqDpkypMFu26002lx93RkB2qXeCFNS1VJKEq4194PLRWsiuVu7HdAc8IsMMbiQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af0BXiX7t_DOV6LXrutmf1HCgC3uAisr38QOXWRq5wMVlw&oe=69D60BCA" alt="NEKO006 | VIDEO | UGC SOFIA" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO006 | VIDEO | UGC SOFIA</h4>
+        <span class="tag" style="background:#FF6B6B30;color:#FF6B6B;margin-bottom:8px">Reservas</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$75,175</div>Inversión</div>
+          <div class="metric"><div class="mv">$2,439</div>CPM</div>
+          <div class="metric"><div class="mv">0.88%</div>CTR</div>
+          <div class="metric"><div class="mv">5.6%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">22.3%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">4</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/629324914_872405159186746_5479055676042627506_n.jpg?_nc_cat=110&ccb=1-7&_nc_ohc=_ATWadfxbgAQ7kNvwFTdNga&_nc_oc=Adqmnli_Zv_7irWyUz5-8AtP8rpZXXByImRK--ZUxpMIG3w0efkOZKGiFIRFQwI5y0H0nA_TDn3qhjG6X7kOUqSV&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQEfge7tcBVCUDjeyop17Rgz8PwOuRYlJ-XzSYw5mH006nrwXqF46abWyJK5nIDBxNkKV4lK38fsng&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af34BS9cUW8zRrkiNa20fHQnFhxAIHaS_01xmvghOEgZsQ&oe=69D62FF4" alt="NEKO009 | VIDEO | NORITACOS" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO009 | VIDEO | NORITACOS</h4>
+        <span class="tag" style="background:#FF6B6B30;color:#FF6B6B;margin-bottom:8px">Reservas</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$72,831</div>Inversión</div>
+          <div class="metric"><div class="mv">$3,526</div>CPM</div>
+          <div class="metric"><div class="mv">0.77%</div>CTR</div>
+          <div class="metric"><div class="mv">6.0%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">10.6%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">2</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/638971058_920858210435233_3472518835796608445_n.jpg?_nc_cat=104&ccb=1-7&_nc_ohc=UM0xE3dEx5gQ7kNvwH0axgW&_nc_oc=AdqWpVXO-y9gy3qoxp5WqybdUkRGoU3QGyDjPUyMWg3QT9AvrHvFdPxdsrtKhSKsrAI7A2xVRA1K9dU8wMuGD1A-&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQHmgAWkmk9vDHQTXNKLwJqS4CEl7Jra13pifNfgullO7_XVVfmkbt2qi4R7JRKlwvvoppUpYxdFSA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af2ChAXFRF-snJrYGlwJ-SnhFOlxnOr0kaF21CNaw2anFg&oe=69D6224E" alt="NEKO014 | VIDEO | SIN TACC" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO014 | VIDEO | SIN TACC</h4>
+        <span class="tag" style="background:#4ECDC430;color:#4ECDC4;margin-bottom:8px">Tráfico</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$65,554</div>Inversión</div>
+          <div class="metric"><div class="mv">$1,074</div>CPM</div>
+          <div class="metric"><div class="mv">6.93%</div>CTR</div>
+          <div class="metric"><div class="mv">11.7%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">8.6%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">—</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/629324914_872405159186746_5479055676042627506_n.jpg?_nc_cat=110&ccb=1-7&_nc_ohc=_ATWadfxbgAQ7kNvwFTdNga&_nc_oc=Adqmnli_Zv_7irWyUz5-8AtP8rpZXXByImRK--ZUxpMIG3w0efkOZKGiFIRFQwI5y0H0nA_TDn3qhjG6X7kOUqSV&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQFWwTJvfULu85TBW5uWi9eeZgPen6NqBO7Af8dnt6ZooGPJUjcPbicYqvgyqrSteyyJyiD9_2I3SQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af2K_iu8I8_KfucVbQ2-0oDay7naw9yAPqK5vhNbftbHnw&oe=69D62FF4" alt="NEKO009 | VIDEO | NORITACOS" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO009 | VIDEO | NORITACOS</h4>
+        <span class="tag" style="background:#FF6B6B30;color:#FF6B6B;margin-bottom:8px">Reservas</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$55,105</div>Inversión</div>
+          <div class="metric"><div class="mv">$4,271</div>CPM</div>
+          <div class="metric"><div class="mv">0.77%</div>CTR</div>
+          <div class="metric"><div class="mv">5.5%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">10.9%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">6</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/629324914_872405159186746_5479055676042627506_n.jpg?_nc_cat=110&ccb=1-7&_nc_ohc=_ATWadfxbgAQ7kNvwFTdNga&_nc_oc=Adqmnli_Zv_7irWyUz5-8AtP8rpZXXByImRK--ZUxpMIG3w0efkOZKGiFIRFQwI5y0H0nA_TDn3qhjG6X7kOUqSV&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQEcZHaeS-bMFtLjA21eWuB42IiJrC5UjxxQOiQedDzMkQ8PYnV5C10x7p8RikJIrchjUXMbUL7fcw&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af1VJykA_N-ZjZZdZgmbKJsDVn6FZmU3XI1pHLytEnaOBQ&oe=69D62FF4" alt="NEKO009 | VIDEO | NORITACOS - Copia" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO009 | VIDEO | NORITACOS - Copia</h4>
+        <span class="tag" style="background:#FF6B6B30;color:#FF6B6B;margin-bottom:8px">Reservas</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$35,318</div>Inversión</div>
+          <div class="metric"><div class="mv">$3,560</div>CPM</div>
+          <div class="metric"><div class="mv">0.95%</div>CTR</div>
+          <div class="metric"><div class="mv">5.2%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">9.8%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">—</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/629324914_872405159186746_5479055676042627506_n.jpg?_nc_cat=110&ccb=1-7&_nc_ohc=_ATWadfxbgAQ7kNvwFTdNga&_nc_oc=Adqmnli_Zv_7irWyUz5-8AtP8rpZXXByImRK--ZUxpMIG3w0efkOZKGiFIRFQwI5y0H0nA_TDn3qhjG6X7kOUqSV&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQHYkQBTyEHFrg5ZlnGgm61oNYnRHLgy1JcGMOKJlvWSarCAfGf3L31P3EmxDmcL4qR7682faHBITw&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af09eRGfoUijfRorrWDAKDMoFz2-AzLa1F9fbkAZ1AxwAg&oe=69D62FF4" alt="NEKO016 | VIDEO | NORITACOS" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO016 | VIDEO | NORITACOS</h4>
+        <span class="tag" style="background:#4ECDC430;color:#4ECDC4;margin-bottom:8px">Tráfico</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$24,345</div>Inversión</div>
+          <div class="metric"><div class="mv">$1,448</div>CPM</div>
+          <div class="metric"><div class="mv">4.15%</div>CTR</div>
+          <div class="metric"><div class="mv">15.5%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">12.3%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">—</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/629461020_3442075212606478_3139552593833921620_n.jpg?_nc_cat=109&ccb=1-7&_nc_ohc=QWZQvnQOdyUQ7kNvwGNSJ1n&_nc_oc=AdrRCSsJq29iL-GClQSwwnHNIYD60kjrR6d37CbUOhv4JaW8t_FijRc9HiDutMjlFIrjHvQ93YsiPPfsGlQvFALT&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGHOqWL0XLhYwWhUs7I2tR42Oug1eSFFhl5VdiiCp1-mT1xHIy5Scok81RbNTc84wZRYtXQjjWoFw&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af2ADMeTzu9QA-1PxnBTvmWZWkJGyeTvX7D1vwQ9fVQuyg&oe=69D63D23" alt="NEKO004 | VIDEO | VOZ LOCUTOR" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO004 | VIDEO | VOZ LOCUTOR</h4>
+        <span class="tag" style="background:#45B7D130;color:#45B7D1;margin-bottom:8px">Delivery</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$22,389</div>Inversión</div>
+          <div class="metric"><div class="mv">$1,838</div>CPM</div>
+          <div class="metric"><div class="mv">0.41%</div>CTR</div>
+          <div class="metric"><div class="mv">4.6%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">18.4%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">17</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/633403212_1430148398605267_3868004728942505555_n.jpg?_nc_cat=111&ccb=1-7&_nc_ohc=GxL8eVBEtQsQ7kNvwG73UGv&_nc_oc=AdrYNpb51z54dNkkHNZinTCrUCM6_2pKRUyJOrV2i_EfTyJY3bYX2NEQi_yamqeigJBNi5uI1PdkLuPxTNlN9cws&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQEld4rjTb_bgQLXt4EYhY5ul8YwivbpMI70H1q6S3abPfPvtp6xlq8n0c4ztWW2AvYiu050o4sBhg&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af0I2Ma-LohCv27iOv7SfMdeLG-oEX_303HrboBcuZiJ_g&oe=69D62D77" alt="NEKO010 | VIDEO | ARTE DE LO SIMPLE" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO010 | VIDEO | ARTE DE LO SIMPLE</h4>
+        <span class="tag" style="background:#45B7D130;color:#45B7D1;margin-bottom:8px">Delivery</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$22,004</div>Inversión</div>
+          <div class="metric"><div class="mv">$1,794</div>CPM</div>
+          <div class="metric"><div class="mv">0.30%</div>CTR</div>
+          <div class="metric"><div class="mv">3.6%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">20.9%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">3</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep22-1.fna.fbcdn.net/v/t45.1600-4/560671931_122190022538292278_264451973980322386_n.jpg?_nc_cat=102&ccb=1-7&_nc_ohc=3zRbx8xisHkQ7kNvwGxQgGl&_nc_oc=AdqF7mVpQzGoLA2_zqKA3w9qGbSDJZP7PejXWpRwlhXS4GUGZ339s_lQlYJTgme15idKZUZlZdmVaq9X1yx3W16l&_nc_zt=1&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQHW5qsVIvB-5kP9N8aLtSelmIh9YbcRIsDaFaTrI-ylVf3f8IALluhSMDqS8q2Juc66t5jKac2vGg&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=52f3c4&_nc_sid=58080a&oh=00_Af0TSpvCOKrBhhLQDWJaFno3lH2ONcj2QpTVPV8vS_b1yA&oe=69D62C66" alt="NEKO003 | PLACA | PIEZAS BARRA" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO003 | PLACA | PIEZAS BARRA</h4>
+        <span class="tag" style="background:#45B7D130;color:#45B7D1;margin-bottom:8px">Delivery</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$16,880</div>Inversión</div>
+          <div class="metric"><div class="mv">$1,453</div>CPM</div>
+          <div class="metric"><div class="mv">0.37%</div>CTR</div>
+          <div class="metric"><div class="mv">0.0%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">0%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">7</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/629371828_1861833294476764_3729569741300772457_n.jpg?_nc_cat=105&ccb=1-7&_nc_ohc=9BltdQk59awQ7kNvwGAoYWC&_nc_oc=AdrEmL2En2kE5jjHzgtn8jr7dPxNvTtZ1jGLDmeC7a_RhKdyuqPcaYIOYMrXzry65f30BayU_9gJIuZKW_vlqm8X&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGA728NDSOlOfczt3iDWOp3s_CfugockVqjMhZxLIvdVE0ej9If7xU-4CmhJp4qAcDP-2Qmk6N5tw&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=4c1fc5&_nc_sid=58080a&oh=00_Af0IAajirFOeUhc1er6lHUg0Lkx_ct-d-4VBn3kuIx2WBA&oe=69D6288B" alt="NEKO004 | VIDEO | VOZ LOCUTOR" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO004 | VIDEO | VOZ LOCUTOR</h4>
+        <span class="tag" style="background:#45B7D130;color:#45B7D1;margin-bottom:8px">Delivery</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$16,048</div>Inversión</div>
+          <div class="metric"><div class="mv">$1,564</div>CPM</div>
+          <div class="metric"><div class="mv">0.29%</div>CTR</div>
+          <div class="metric"><div class="mv">3.1%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">18.3%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">7</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/561435345_660574750114679_2515611818501460531_n.jpg?_nc_cat=111&ccb=1-7&_nc_ohc=8ROie2EKaSMQ7kNvwGFtgec&_nc_oc=AdqBLo3yJPwsiU7YxN2-RN-l36Cp1-yQUEWI5J5zl5Ax8g5HmllIiSUYJRTHJB4xDUNphdZHQMk1Pe32Ak-2U4h1&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGohDWGNuIcWliWM9t8tKSu92rOriuPUZRlDl5R95QdoHnioSNNkUuXBnWqOjsrwedcCP0ITloKGQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af2aq27tWgzOY3t3nithhIXO960djS0cOj54oi-6sib9Lg&oe=69D6380E" alt="NEKO008 | VIDEO | VINO" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO008 | VIDEO | VINO</h4>
+        <span class="tag" style="background:#FF6B6B30;color:#FF6B6B;margin-bottom:8px">Reservas</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$9,444</div>Inversión</div>
+          <div class="metric"><div class="mv">$4,598</div>CPM</div>
+          <div class="metric"><div class="mv">0.29%</div>CTR</div>
+          <div class="metric"><div class="mv">5.7%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">22.9%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">—</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/628790504_1207842127996699_7303344564059853630_n.jpg?_nc_cat=101&ccb=1-7&_nc_ohc=Q7y8Wamwp8oQ7kNvwHmyx11&_nc_oc=Adr6lfYI9HlhKSewULG_tvCO76dDTT_2aK_RQ9HCm4iUaHcsRJjmunyxdjmEN5r_2NrX6DFlhkwypiOq6QiJvwzI&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQHcn8iPxt8EXpleuVE-i2hLKsr7LX7JvpfhV3DWGXWMTHUq7Z-q_2iJhRo4njs7xozK8Ci0pY2ExQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af3mi2iYdOaXbpi8YHTPGmPWNgTfdR8MAmk-QnB2t1uk1w&oe=69D63E46" alt="NEKO011 | VIDEO | PLAYA" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO011 | VIDEO | PLAYA</h4>
+        <span class="tag" style="background:#45B7D130;color:#45B7D1;margin-bottom:8px">Delivery</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$9,326</div>Inversión</div>
+          <div class="metric"><div class="mv">$2,538</div>CPM</div>
+          <div class="metric"><div class="mv">0.38%</div>CTR</div>
+          <div class="metric"><div class="mv">3.6%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">23.9%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">2</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/637524767_858893207150028_2495718148482088246_n.jpg?_nc_cat=100&ccb=1-7&_nc_ohc=W9JI-dOfFlYQ7kNvwFKJ2Zg&_nc_oc=AdplTiGbyS638ng6hzpubp08BAKVvIKAenoQoxRGaEpL6U7NVEBhRU8V4Ep3oS36xvjnp0bDV48Qevv6giokKkOR&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGBwxitagJba8UD4zpFgg4Dkh8IpUMD-7nVhcdSnRokLAi4XHV_iEC3ft2OKZgP1AWnlulQnddy0Q&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af0cT6as-3MZ56pUHxCt8kPOoZ_0b9IHA_ZspJtrEdsK8A&oe=69D64147" alt="NEKO015 | VIDEO | MEJORES PIEZAS - Copia" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO015 | VIDEO | MEJORES PIEZAS - Copia</h4>
+        <span class="tag" style="background:#FF6B6B30;color:#FF6B6B;margin-bottom:8px">Reservas</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$9,166</div>Inversión</div>
+          <div class="metric"><div class="mv">$1,893</div>CPM</div>
+          <div class="metric"><div class="mv">0.50%</div>CTR</div>
+          <div class="metric"><div class="mv">11.2%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">18.6%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">—</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/561291950_1337240994857773_1529279863237183673_n.jpg?_nc_cat=101&ccb=1-7&_nc_ohc=M6myhcJOLBwQ7kNvwGW-ANp&_nc_oc=AdpAoyu-iKZ75OMXKJftVrTsWPpt9wf5NP0MwvrE8lXtaXOmvBFKic3B5BBvg6bDfoG8oqR_yIpxRA1NLlI06YNA&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQFgPsDZ4Yr_reRSp1fwGdpaHdrN-NpXuc4VTZBJXya6ZzHD2upSjESwOn10_PuLP75AUHQT3nQICA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af3NU4YThFDU9d1r755A-XWL8vPFd6IN-hAKpTjQI0ZMYw&oe=69D61BF9" alt="NEKO002 | VIDEO | CAJA ARMADA" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO002 | VIDEO | CAJA ARMADA</h4>
+        <span class="tag" style="background:#45B7D130;color:#45B7D1;margin-bottom:8px">Delivery</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$4,402</div>Inversión</div>
+          <div class="metric"><div class="mv">$1,652</div>CPM</div>
+          <div class="metric"><div class="mv">0.26%</div>CTR</div>
+          <div class="metric"><div class="mv">13.3%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">12.7%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">—</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/561291950_1337240994857773_1529279863237183673_n.jpg?_nc_cat=101&ccb=1-7&_nc_ohc=M6myhcJOLBwQ7kNvwGW-ANp&_nc_oc=AdpAoyu-iKZ75OMXKJftVrTsWPpt9wf5NP0MwvrE8lXtaXOmvBFKic3B5BBvg6bDfoG8oqR_yIpxRA1NLlI06YNA&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQEw-CSmUJ7oeK6Ge_NhJY-YPZczkIexghZ8moH65r5szMJeM84_vwGKDbmGM9sq7nkke9nsMjRTZQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af3unqLUWYLmWTB_0Q-CE58VcUWZEtdr5LbA7lfpNQUZUQ&oe=69D61BF9" alt="NEKO002 | VIDEO | CAJA ARMADA" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO002 | VIDEO | CAJA ARMADA</h4>
+        <span class="tag" style="background:#45B7D130;color:#45B7D1;margin-bottom:8px">Delivery</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$4,237</div>Inversión</div>
+          <div class="metric"><div class="mv">$1,744</div>CPM</div>
+          <div class="metric"><div class="mv">0.25%</div>CTR</div>
+          <div class="metric"><div class="mv">10.4%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">11.9%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">1</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/637524767_858893207150028_2495718148482088246_n.jpg?_nc_cat=100&ccb=1-7&_nc_ohc=W9JI-dOfFlYQ7kNvwFKJ2Zg&_nc_oc=AdplTiGbyS638ng6hzpubp08BAKVvIKAenoQoxRGaEpL6U7NVEBhRU8V4Ep3oS36xvjnp0bDV48Qevv6giokKkOR&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQEU4G9bjZgHMqNFGMyAIqPBxoSHDxBz-_4kH6K0qygTlxOvLpI3slA1OZYXuAZ7DoXI_Lrligeq6w&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af1xzAZG6398vePql4_S6ZiYznHWRDAgzw9813bFsKaS8A&oe=69D64147" alt="NEKO015 | VIDEO | MEJORES PIEZAS" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO015 | VIDEO | MEJORES PIEZAS</h4>
+        <span class="tag" style="background:#FF6B6B30;color:#FF6B6B;margin-bottom:8px">Reservas</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$3,967</div>Inversión</div>
+          <div class="metric"><div class="mv">$2,440</div>CPM</div>
+          <div class="metric"><div class="mv">0.37%</div>CTR</div>
+          <div class="metric"><div class="mv">6.6%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">17.6%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">2</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/628790504_1207842127996699_7303344564059853630_n.jpg?_nc_cat=101&ccb=1-7&_nc_ohc=Q7y8Wamwp8oQ7kNvwHmyx11&_nc_oc=Adr6lfYI9HlhKSewULG_tvCO76dDTT_2aK_RQ9HCm4iUaHcsRJjmunyxdjmEN5r_2NrX6DFlhkwypiOq6QiJvwzI&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGYgTew0U2fJJQa-jx9mc0Jfkx0J4dyMcAP3t2DFPCoNxFN7Z80XXR-FSLxfh-NlE5BA0L9yGUbWQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af33lRfOEsPrQ9uv_ni7QKDmH9X2ANW_og7HjoIFt4cMBQ&oe=69D63E46" alt="NEKO011 | VIDEO | PLAYA" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO011 | VIDEO | PLAYA</h4>
+        <span class="tag" style="background:#45B7D130;color:#45B7D1;margin-bottom:8px">Delivery</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$3,653</div>Inversión</div>
+          <div class="metric"><div class="mv">$2,460</div>CPM</div>
+          <div class="metric"><div class="mv">0.27%</div>CTR</div>
+          <div class="metric"><div class="mv">4.4%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">24.6%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">—</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/628898558_906744352002581_2406316621984394841_n.jpg?_nc_cat=100&ccb=1-7&_nc_ohc=qTetkKcvuXsQ7kNvwFH_BeV&_nc_oc=AdogNdp0chrWZ7Z9Pqj-rqwzrNnFZi7RlK_G_REkl5tDB6LO_iOGdXI0jAVFjT7k-8kSKvJaqaPxW_10MFAy4Src&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQG2DLwvDNQ5b2Ya0sX7WxDkES8vZD8gDgnXCloiWhd3qs5HfUN9eL-vOmvx1ZnJNf44RWqlahye9A&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af3eq6s1pIoVEHgb2wwdjB08Q4WjMwkiwjLTBrIig3FW0A&oe=69D60BCA" alt="NEKO006 | VIDEO | UGC SOFIA" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO006 | VIDEO | UGC SOFIA</h4>
+        <span class="tag" style="background:#FF6B6B30;color:#FF6B6B;margin-bottom:8px">Reservas</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$3,389</div>Inversión</div>
+          <div class="metric"><div class="mv">$2,253</div>CPM</div>
+          <div class="metric"><div class="mv">0.86%</div>CTR</div>
+          <div class="metric"><div class="mv">7.2%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">29.4%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">—</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/649133103_26080118661598263_118668982308321142_n.jpg?_nc_cat=111&ccb=1-7&_nc_ohc=QZRU291Tjk8Q7kNvwG8vLHw&_nc_oc=AdoNossKNFPb8UivtXzjgj_FXtvta0BRmD_2KSbIPsXYR6VHArXcg6-gO0gZtG-7ajkuZcjQGeJUbN3PMIInsGs7&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQHgJ1TLIz1YquqjXfYMWJ09jrtscF_QoL36re2NgDQZhFru8S__s9i5VlLDHZL0QUUwGRtPss13eA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=a7ce7f&_nc_sid=58080a&oh=00_Af06f5nUknK8pZc9vzb0NwkabQM7QUOAm54Z6y9kvJVjZg&oe=69D62BE1" alt="NEKO007 | VIDEO | NIKKEI" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO007 | VIDEO | NIKKEI</h4>
+        <span class="tag" style="background:#FF6B6B30;color:#FF6B6B;margin-bottom:8px">Reservas</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$2,689</div>Inversión</div>
+          <div class="metric"><div class="mv">$1,506</div>CPM</div>
+          <div class="metric"><div class="mv">0.50%</div>CTR</div>
+          <div class="metric"><div class="mv">6.0%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">15.0%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">—</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/629371828_1861833294476764_3729569741300772457_n.jpg?_nc_cat=105&ccb=1-7&_nc_ohc=9BltdQk59awQ7kNvwGAoYWC&_nc_oc=AdrEmL2En2kE5jjHzgtn8jr7dPxNvTtZ1jGLDmeC7a_RhKdyuqPcaYIOYMrXzry65f30BayU_9gJIuZKW_vlqm8X&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGA728NDSOlOfczt3iDWOp3s_CfugockVqjMhZxLIvdVE0ej9If7xU-4CmhJp4qAcDP-2Qmk6N5tw&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=4c1fc5&_nc_sid=58080a&oh=00_Af0IAajirFOeUhc1er6lHUg0Lkx_ct-d-4VBn3kuIx2WBA&oe=69D6288B" alt="NEKO004 | VIDEO | VOZ LOCUTOR" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO004 | VIDEO | VOZ LOCUTOR</h4>
+        <span class="tag" style="background:#45B7D130;color:#45B7D1;margin-bottom:8px">Delivery</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$2,516</div>Inversión</div>
+          <div class="metric"><div class="mv">$1,534</div>CPM</div>
+          <div class="metric"><div class="mv">0.37%</div>CTR</div>
+          <div class="metric"><div class="mv">3.8%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">12.9%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">—</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/561291950_1337240994857773_1529279863237183673_n.jpg?_nc_cat=101&ccb=1-7&_nc_ohc=M6myhcJOLBwQ7kNvwGW-ANp&_nc_oc=AdpAoyu-iKZ75OMXKJftVrTsWPpt9wf5NP0MwvrE8lXtaXOmvBFKic3B5BBvg6bDfoG8oqR_yIpxRA1NLlI06YNA&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQFte_CXhQkqRMSX8Dxm_0dPk3xEERi4RGW6slrmaU_p6Njnh0uFRN2ER5g2P8ACex2AQ83dG5Zb0A&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af27aB1N7YGu1i2ghO4zagyHa_uUFGjw0LWeaVGCeOUWow&oe=69D61BF9" alt="NEKO001 | VIDEO | QUERES SUSHI" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO001 | VIDEO | QUERES SUSHI</h4>
+        <span class="tag" style="background:#45B7D130;color:#45B7D1;margin-bottom:8px">Delivery</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$2,034</div>Inversión</div>
+          <div class="metric"><div class="mv">$1,445</div>CPM</div>
+          <div class="metric"><div class="mv">0.36%</div>CTR</div>
+          <div class="metric"><div class="mv">6.9%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">19.6%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">—</div>Resultado</div>
+        </div></div></div><div class="creative-card">
+      <img src="https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/637751361_1713264192987873_7729120589498506416_n.jpg?_nc_cat=109&ccb=1-7&_nc_ohc=euocbxRoWQEQ7kNvwEZdcJk&_nc_oc=Ado-lCxodfRv-dMGtVDvIz-KTTpMDNft4oNVP0yOTD14wt_ntc6gW6S3SUAh1DKRXca9OX1QNONbb8rwGYtzyMi0&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQFZmx7xma6K2t8Ae2eiQulACXVM4vPXYHLSTrNz3WVeruooK5x3wyH-hF6z60drn2_49R_hyt0P_w&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af3dji1qjx2ncKFA4CM5TUMA_O4Nn9SnYvWjEk0JS3w4jg&oe=69D6434F" alt="NEKO012 | VIDEO | TRUCHA" onerror="this.style.display='none'">
+      <div class="info"><h4>NEKO012 | VIDEO | TRUCHA</h4>
+        <span class="tag" style="background:#4ECDC430;color:#4ECDC4;margin-bottom:8px">Tráfico</span>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><div class="mv">$1,304</div>Inversión</div>
+          <div class="metric"><div class="mv">$1,419</div>CPM</div>
+          <div class="metric"><div class="mv">2.83%</div>CTR</div>
+          <div class="metric"><div class="mv">18.9%</div>Hook Rate</div>
+          <div class="metric"><div class="mv">12.1%</div>Hold Rate</div>
+          <div class="metric"><div class="mv">—</div>Resultado</div>
+        </div></div></div></div></div>
+</div>
+
+<div class="section">
+  <div class="insight-box">
+    <h3>Insights y Recomendaciones</h3>
+    <ul><li><strong>Delivery con ROAS de 36.9x</strong> — Con $293,041 de inversión generó $10,814,870 en revenue (163 pedidos). CPA promedio de $1,798. Es la campaña más rentable con diferencia.</li><li><strong>Delivery: V. Crespo y Belgrano son los motores</strong> — V. Crespo: 83 compras (CPA $1,703) vs Belgrano: 77 compras (CPA $1,638). Devoto tiene solo 3 compras con CPA $8,533 — considerar redistribuir presupuesto.</li><li><span class="warn"><strong>Reservas con CPA alto:</strong></span> $377,779 invertidos para 24 reservas = CPA de $15,741. El CPM de $2,754 indica audiencias saturadas. Recomendación: probar nuevas audiencias o creativos con CTA más directo.</li><li><strong>Tráfico con CTR excelente de 6.3%</strong> — CPC de $18 y CPM de $1,158 (el más bajo). El contenido SIN TACC tiene el hook rate más alto (11.7%). Contenido informativo/educativo funciona muy bien para awareness.</li><li><strong>Mejor Hook Rate:</strong> "NEKO012 | VIDEO | TRUCHA" con 18.9% — mejor atención en primeros 3 seg. <strong>Mejor retención:</strong> "NEKO006 | VIDEO | UGC SOFIA" con 29.4% completación.</li><li><strong>UGC Sofia es el creativo estrella de Reservas</strong> — Concentra $185,533 de inversión con Hold Rate &gt;20%. Recomendación: producir más contenido UGC con testimoniales.</li><li><strong>WhatsApp subutilizado:</strong> Solo 44 conversaciones en marzo. Considerar campaña dedicada de mensajes.</li><li><strong>Recomendación general:</strong> Redistribuir presupuesto hacia Delivery (ROAS 36.9x) y replantear Reservas (CPA muy alto). Para Reservas testear: (1) audiencias más amplias, (2) creativos con CTA directo "Reservá ahora", (3) formulario instantáneo.</li></ul>
+  </div>
+</div>
+
+<div style="text-align:center;padding:30px 0;color:var(--text-muted);font-size:0.8rem;border-top:2px solid var(--accent);margin-top:20px">
+  NEKO Sushi — Reporte Marzo 2026
+</div>
+</div>
+
+<script>
+const DATA = {"dates": ["2026-03-01", "2026-03-02", "2026-03-03", "2026-03-04", "2026-03-05", "2026-03-06", "2026-03-07", "2026-03-08", "2026-03-09", "2026-03-10", "2026-03-11", "2026-03-12", "2026-03-13", "2026-03-14", "2026-03-15", "2026-03-16", "2026-03-17", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-21", "2026-03-22", "2026-03-23", "2026-03-24", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-28", "2026-03-29", "2026-03-30", "2026-03-31"], "daily_totals": [{"date": "2026-03-01", "spend": 18753.030000000002, "impressions": 11100, "reach": 7703, "clicks": 142, "link_clicks": 128, "purchases": 10.0, "revenue": 565170.0, "custom_conv": 0, "video_p100": 121.0, "landing_page_view": 18.0, "add_to_cart": 32.0, "initiate_checkout": 11.0, "wa_conversations": 0}, {"date": "2026-03-02", "spend": 17619.98, "impressions": 11263, "reach": 7365, "clicks": 113, "link_clicks": 104, "purchases": 2.0, "revenue": 105675.0, "custom_conv": 0, "video_p100": 135.0, "landing_page_view": 19.0, "add_to_cart": 24.0, "initiate_checkout": 4.0, "wa_conversations": 0}, {"date": "2026-03-03", "spend": 19992.7, "impressions": 10455, "reach": 7222, "clicks": 152, "link_clicks": 130, "purchases": 4.0, "revenue": 281180.0, "custom_conv": 0, "video_p100": 141.0, "landing_page_view": 25.0, "add_to_cart": 39.0, "initiate_checkout": 12.0, "wa_conversations": 0}, {"date": "2026-03-04", "spend": 18390.289999999997, "impressions": 9709, "reach": 6869, "clicks": 133, "link_clicks": 120, "purchases": 6.0, "revenue": 304160.0, "custom_conv": 0, "video_p100": 135.0, "landing_page_view": 14.0, "add_to_cart": 25.0, "initiate_checkout": 9.0, "wa_conversations": 1.0}, {"date": "2026-03-05", "spend": 13985.18, "impressions": 8212, "reach": 5792, "clicks": 113, "link_clicks": 97, "purchases": 4.0, "revenue": 366050.0, "custom_conv": 0, "video_p100": 81.0, "landing_page_view": 16.0, "add_to_cart": 20.0, "initiate_checkout": 4.0, "wa_conversations": 0}, {"date": "2026-03-06", "spend": 10520.529999999999, "impressions": 5476, "reach": 4235, "clicks": 99, "link_clicks": 92, "purchases": 13.0, "revenue": 896480.0, "custom_conv": 0, "video_p100": 74.0, "landing_page_view": 18.0, "add_to_cart": 79.0, "initiate_checkout": 20.0, "wa_conversations": 0}, {"date": "2026-03-07", "spend": 6807.49, "impressions": 4000, "reach": 3291, "clicks": 73, "link_clicks": 67, "purchases": 7.0, "revenue": 475800.0, "custom_conv": 0, "video_p100": 53.0, "landing_page_view": 9.0, "add_to_cart": 36.0, "initiate_checkout": 9.0, "wa_conversations": 0}, {"date": "2026-03-08", "spend": 14666.240000000002, "impressions": 9404, "reach": 6696, "clicks": 133, "link_clicks": 123, "purchases": 6.0, "revenue": 519300.0, "custom_conv": 0, "video_p100": 92.0, "landing_page_view": 16.0, "add_to_cart": 33.0, "initiate_checkout": 9.0, "wa_conversations": 0}, {"date": "2026-03-09", "spend": 10664.289999999999, "impressions": 6824, "reach": 5787, "clicks": 172, "link_clicks": 169, "purchases": 1.0, "revenue": 13200.0, "custom_conv": 0, "video_p100": 65.0, "landing_page_view": 10.0, "add_to_cart": 5.0, "initiate_checkout": 1.0, "wa_conversations": 2.0}, {"date": "2026-03-10", "spend": 25218.04, "impressions": 15030, "reach": 12220, "clicks": 470, "link_clicks": 398, "purchases": 2.0, "revenue": 51560.0, "custom_conv": 0, "video_p100": 168.0, "landing_page_view": 79.0, "add_to_cart": 7.0, "initiate_checkout": 5.0, "wa_conversations": 2.0}, {"date": "2026-03-11", "spend": 34371.29, "impressions": 15788, "reach": 13241, "clicks": 458, "link_clicks": 333, "purchases": 5.0, "revenue": 150560.0, "custom_conv": 2.0, "video_p100": 190.0, "landing_page_view": 104.0, "add_to_cart": 19.0, "initiate_checkout": 9.0, "wa_conversations": 0}, {"date": "2026-03-12", "spend": 30700.769999999997, "impressions": 13360, "reach": 10365, "clicks": 385, "link_clicks": 266, "purchases": 5.0, "revenue": 185560.0, "custom_conv": 0, "video_p100": 129.0, "landing_page_view": 75.0, "add_to_cart": 23.0, "initiate_checkout": 7.0, "wa_conversations": 3.0}, {"date": "2026-03-13", "spend": 34100.46, "impressions": 13158, "reach": 9780, "clicks": 363, "link_clicks": 253, "purchases": 9.0, "revenue": 701940.0, "custom_conv": 2.0, "video_p100": 116.0, "landing_page_view": 71.0, "add_to_cart": 65.0, "initiate_checkout": 14.0, "wa_conversations": 0}, {"date": "2026-03-14", "spend": 26261.059999999998, "impressions": 11562, "reach": 8983, "clicks": 283, "link_clicks": 198, "purchases": 5.0, "revenue": 136900.0, "custom_conv": 2.0, "video_p100": 114.0, "landing_page_view": 69.0, "add_to_cart": 26.0, "initiate_checkout": 9.0, "wa_conversations": 2.0}, {"date": "2026-03-15", "spend": 37795.31, "impressions": 17297, "reach": 12626, "clicks": 347, "link_clicks": 238, "purchases": 2.0, "revenue": 130600.0, "custom_conv": 0, "video_p100": 151.0, "landing_page_view": 96.0, "add_to_cart": 26.0, "initiate_checkout": 5.0, "wa_conversations": 0}, {"date": "2026-03-16", "spend": 33654.01, "impressions": 14132, "reach": 11510, "clicks": 345, "link_clicks": 236, "purchases": 4.0, "revenue": 260900.0, "custom_conv": 0, "video_p100": 130.0, "landing_page_view": 100.0, "add_to_cart": 9.0, "initiate_checkout": 6.0, "wa_conversations": 2.0}, {"date": "2026-03-17", "spend": 30558.449999999997, "impressions": 14899, "reach": 11503, "clicks": 348, "link_clicks": 243, "purchases": 6.0, "revenue": 332020.0, "custom_conv": 0, "video_p100": 148.0, "landing_page_view": 65.0, "add_to_cart": 21.0, "initiate_checkout": 8.0, "wa_conversations": 2.0}, {"date": "2026-03-18", "spend": 24513.42, "impressions": 12450, "reach": 9758, "clicks": 332, "link_clicks": 253, "purchases": 3.0, "revenue": 162250.0, "custom_conv": 0, "video_p100": 151.0, "landing_page_view": 63.0, "add_to_cart": 30.0, "initiate_checkout": 4.0, "wa_conversations": 2.0}, {"date": "2026-03-19", "spend": 28425.28, "impressions": 14644, "reach": 11925, "clicks": 401, "link_clicks": 314, "purchases": 3.0, "revenue": 179600.0, "custom_conv": 0, "video_p100": 130.0, "landing_page_view": 81.0, "add_to_cart": 25.0, "initiate_checkout": 9.0, "wa_conversations": 3.0}, {"date": "2026-03-20", "spend": 29087.07, "impressions": 12877, "reach": 10350, "clicks": 345, "link_clicks": 253, "purchases": 9.0, "revenue": 466000.0, "custom_conv": 2.0, "video_p100": 128.0, "landing_page_view": 51.0, "add_to_cart": 69.0, "initiate_checkout": 15.0, "wa_conversations": 3.0}, {"date": "2026-03-21", "spend": 20405.0, "impressions": 10102, "reach": 8635, "clicks": 326, "link_clicks": 262, "purchases": 10.0, "revenue": 401920.0, "custom_conv": 3.0, "video_p100": 114.0, "landing_page_view": 49.0, "add_to_cart": 31.0, "initiate_checkout": 10.0, "wa_conversations": 3.0}, {"date": "2026-03-22", "spend": 30934.85, "impressions": 15413, "reach": 12062, "clicks": 405, "link_clicks": 300, "purchases": 6.0, "revenue": 232320.0, "custom_conv": 2.0, "video_p100": 162.0, "landing_page_view": 77.0, "add_to_cart": 24.0, "initiate_checkout": 9.0, "wa_conversations": 3.0}, {"date": "2026-03-23", "spend": 29663.63, "impressions": 14406, "reach": 11379, "clicks": 370, "link_clicks": 262, "purchases": 8.0, "revenue": 458000.0, "custom_conv": 2.0, "video_p100": 119.0, "landing_page_view": 89.0, "add_to_cart": 35.0, "initiate_checkout": 12.0, "wa_conversations": 1.0}, {"date": "2026-03-24", "spend": 29558.090000000004, "impressions": 14701, "reach": 12230, "clicks": 389, "link_clicks": 295, "purchases": 9.0, "revenue": 386195.0, "custom_conv": 3.0, "video_p100": 108.0, "landing_page_view": 56.0, "add_to_cart": 60.0, "initiate_checkout": 10.0, "wa_conversations": 2.0}, {"date": "2026-03-25", "spend": 28388.579999999998, "impressions": 15079, "reach": 11646, "clicks": 339, "link_clicks": 258, "purchases": 4.0, "revenue": 378650.0, "custom_conv": 0, "video_p100": 120.0, "landing_page_view": 40.0, "add_to_cart": 38.0, "initiate_checkout": 7.0, "wa_conversations": 0}, {"date": "2026-03-26", "spend": 25098.390000000003, "impressions": 10762, "reach": 8730, "clicks": 273, "link_clicks": 193, "purchases": 4.0, "revenue": 211200.0, "custom_conv": 1.0, "video_p100": 88.0, "landing_page_view": 30.0, "add_to_cart": 18.0, "initiate_checkout": 6.0, "wa_conversations": 1.0}, {"date": "2026-03-27", "spend": 25858.989999999998, "impressions": 10114, "reach": 7877, "clicks": 236, "link_clicks": 166, "purchases": 13.0, "revenue": 904720.0, "custom_conv": 1.0, "video_p100": 86.0, "landing_page_view": 42.0, "add_to_cart": 66.0, "initiate_checkout": 18.0, "wa_conversations": 2.0}, {"date": "2026-03-28", "spend": 19455.02, "impressions": 7919, "reach": 6325, "clicks": 229, "link_clicks": 155, "purchases": 10.0, "revenue": 577700.0, "custom_conv": 1.0, "video_p100": 70.0, "landing_page_view": 37.0, "add_to_cart": 38.0, "initiate_checkout": 11.0, "wa_conversations": 5.0}, {"date": "2026-03-29", "spend": 33154.21, "impressions": 17153, "reach": 13243, "clicks": 338, "link_clicks": 231, "purchases": 10.0, "revenue": 689610.0, "custom_conv": 0, "video_p100": 144.0, "landing_page_view": 74.0, "add_to_cart": 36.0, "initiate_checkout": 12.0, "wa_conversations": 3.0}, {"date": "2026-03-30", "spend": 25460.71, "impressions": 13728, "reach": 10702, "clicks": 320, "link_clicks": 243, "purchases": 3.0, "revenue": 14300.0, "custom_conv": 2.0, "video_p100": 138.0, "landing_page_view": 72.0, "add_to_cart": 6.0, "initiate_checkout": 4.0, "wa_conversations": 0}, {"date": "2026-03-31", "spend": 28329.2, "impressions": 12075, "reach": 9583, "clicks": 239, "link_clicks": 145, "purchases": 5.0, "revenue": 281950.0, "custom_conv": 1.0, "video_p100": 146.0, "landing_page_view": 96.0, "add_to_cart": 40.0, "initiate_checkout": 7.0, "wa_conversations": 2.0}], "campaigns": [{"name": "NEKO | RESERVAS | 10.03.2026", "label": "Reservas", "color": "#FF6B6B", "objective": "Reservas (Programar)", "spend": 377779.10000000003, "impressions": 137181, "reach": 111982, "clicks": 2746, "link_clicks": 1077, "purchases": 25.0, "revenue": 6600.0, "custom_conv": 24.0, "video_p100": 1413.0, "video_p25": 7855.0, "landing_page_view": 1150.0, "wa_conversations": 26.0, "daily": [{"date": "2026-03-01", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "link_clicks": 0, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 0, "landing_page_view": 0}, {"date": "2026-03-02", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "link_clicks": 0, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 0, "landing_page_view": 0}, {"date": "2026-03-03", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "link_clicks": 0, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 0, "landing_page_view": 0}, {"date": "2026-03-04", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "link_clicks": 0, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 0, "landing_page_view": 0}, {"date": "2026-03-05", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "link_clicks": 0, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 0, "landing_page_view": 0}, {"date": "2026-03-06", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "link_clicks": 0, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 0, "landing_page_view": 0}, {"date": "2026-03-07", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "link_clicks": 0, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 0, "landing_page_view": 0}, {"date": "2026-03-08", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "link_clicks": 0, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 0, "landing_page_view": 0}, {"date": "2026-03-09", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "link_clicks": 0, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 0, "landing_page_view": 0}, {"date": "2026-03-10", "spend": 11654.609999999999, "impressions": 6459, "reach": 5842, "clicks": 123, "link_clicks": 61, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 70.0, "landing_page_view": 56.0}, {"date": "2026-03-11", "spend": 21155.77, "impressions": 8753, "reach": 7896, "clicks": 192, "link_clicks": 76, "purchases": 2.0, "revenue": 400.0, "custom_conv": 2.0, "video_p100": 113.0, "landing_page_view": 73.0}, {"date": "2026-03-12", "spend": 18866.69, "impressions": 7084, "reach": 5782, "clicks": 167, "link_clicks": 66, "purchases": 1.0, "revenue": 600.0, "custom_conv": 0, "video_p100": 67.0, "landing_page_view": 64.0}, {"date": "2026-03-13", "spend": 23978.97, "impressions": 8298, "reach": 6162, "clicks": 170, "link_clicks": 64, "purchases": 2.0, "revenue": 400.0, "custom_conv": 2.0, "video_p100": 69.0, "landing_page_view": 56.0}, {"date": "2026-03-14", "spend": 19856.94, "impressions": 7508, "reach": 5741, "clicks": 127, "link_clicks": 53, "purchases": 2.0, "revenue": 400.0, "custom_conv": 2.0, "video_p100": 70.0, "landing_page_view": 50.0}, {"date": "2026-03-15", "spend": 23305.67, "impressions": 8670, "reach": 6727, "clicks": 163, "link_clicks": 65, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 79.0, "landing_page_view": 82.0}, {"date": "2026-03-16", "spend": 25047.89, "impressions": 8943, "reach": 7616, "clicks": 194, "link_clicks": 84, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 92.0, "landing_page_view": 93.0}, {"date": "2026-03-17", "spend": 17794.379999999997, "impressions": 7176, "reach": 6171, "clicks": 143, "link_clicks": 50, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 74.0, "landing_page_view": 49.0}, {"date": "2026-03-18", "spend": 13487.64, "impressions": 5961, "reach": 4887, "clicks": 118, "link_clicks": 47, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 78.0, "landing_page_view": 50.0}, {"date": "2026-03-19", "spend": 15131.679999999998, "impressions": 6419, "reach": 5214, "clicks": 119, "link_clicks": 45, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 65.0, "landing_page_view": 61.0}, {"date": "2026-03-20", "spend": 16391.94, "impressions": 5732, "reach": 4688, "clicks": 117, "link_clicks": 46, "purchases": 2.0, "revenue": 400.0, "custom_conv": 2.0, "video_p100": 56.0, "landing_page_view": 39.0}, {"date": "2026-03-21", "spend": 12801.49, "impressions": 4735, "reach": 3952, "clicks": 96, "link_clicks": 38, "purchases": 3.0, "revenue": 1100.0, "custom_conv": 3.0, "video_p100": 51.0, "landing_page_view": 30.0}, {"date": "2026-03-22", "spend": 18801.629999999997, "impressions": 6502, "reach": 5430, "clicks": 134, "link_clicks": 50, "purchases": 2.0, "revenue": 400.0, "custom_conv": 2.0, "video_p100": 69.0, "landing_page_view": 48.0}, {"date": "2026-03-23", "spend": 17165.39, "impressions": 5573, "reach": 4632, "clicks": 153, "link_clicks": 66, "purchases": 2.0, "revenue": 400.0, "custom_conv": 2.0, "video_p100": 48.0, "landing_page_view": 65.0}, {"date": "2026-03-24", "spend": 16519.570000000003, "impressions": 4845, "reach": 3865, "clicks": 110, "link_clicks": 39, "purchases": 3.0, "revenue": 900.0, "custom_conv": 3.0, "video_p100": 42.0, "landing_page_view": 40.0}, {"date": "2026-03-25", "spend": 14034.84, "impressions": 5238, "reach": 3995, "clicks": 80, "link_clicks": 23, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 56.0, "landing_page_view": 24.0}, {"date": "2026-03-26", "spend": 14083.19, "impressions": 3795, "reach": 3036, "clicks": 77, "link_clicks": 27, "purchases": 1.0, "revenue": 200.0, "custom_conv": 1.0, "video_p100": 34.0, "landing_page_view": 26.0}, {"date": "2026-03-27", "spend": 14571.77, "impressions": 3769, "reach": 3029, "clicks": 69, "link_clicks": 22, "purchases": 1.0, "revenue": 200.0, "custom_conv": 1.0, "video_p100": 30.0, "landing_page_view": 26.0}, {"date": "2026-03-28", "spend": 13295.97, "impressions": 3276, "reach": 2560, "clicks": 74, "link_clicks": 23, "purchases": 1.0, "revenue": 200.0, "custom_conv": 1.0, "video_p100": 19.0, "landing_page_view": 28.0}, {"date": "2026-03-29", "spend": 17767.84, "impressions": 5833, "reach": 4743, "clicks": 114, "link_clicks": 49, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 60.0, "landing_page_view": 50.0}, {"date": "2026-03-30", "spend": 14978.529999999999, "impressions": 6416, "reach": 5078, "clicks": 106, "link_clicks": 53, "purchases": 2.0, "revenue": 400.0, "custom_conv": 2.0, "video_p100": 86.0, "landing_page_view": 58.0}, {"date": "2026-03-31", "spend": 17086.7, "impressions": 6196, "reach": 4936, "clicks": 100, "link_clicks": 30, "purchases": 1.0, "revenue": 600.0, "custom_conv": 1.0, "video_p100": 85.0, "landing_page_view": 82.0}]}, {"name": "NEKO | TRAFICO | 20.02.2026", "label": "Tr\u00e1fico", "color": "#4ECDC4", "objective": "Tr\u00e1fico a IG", "spend": 91571.94, "impressions": 79075, "reach": 75793, "clicks": 5065, "link_clicks": 4967, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 966.0, "video_p25": 9969.0, "landing_page_view": 216.0, "wa_conversations": 7.0, "daily": [{"date": "2026-03-01", "spend": 3294.22, "impressions": 2391, "reach": 2259, "clicks": 107, "link_clicks": 109, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 44.0, "landing_page_view": 5.0}, {"date": "2026-03-02", "spend": 2997.35, "impressions": 2274, "reach": 2142, "clicks": 83, "link_clicks": 85, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 48.0, "landing_page_view": 1.0}, {"date": "2026-03-03", "spend": 3234.66, "impressions": 2076, "reach": 1962, "clicks": 99, "link_clicks": 101, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 41.0, "landing_page_view": 5.0}, {"date": "2026-03-04", "spend": 3122.94, "impressions": 2106, "reach": 2052, "clicks": 93, "link_clicks": 98, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 56.0, "landing_page_view": 2.0}, {"date": "2026-03-05", "spend": 2717.4900000000002, "impressions": 1945, "reach": 1882, "clicks": 74, "link_clicks": 76, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 34.0, "landing_page_view": 3.0}, {"date": "2026-03-06", "spend": 2746.33, "impressions": 1753, "reach": 1733, "clicks": 75, "link_clicks": 77, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 32.0, "landing_page_view": 4.0}, {"date": "2026-03-07", "spend": 2856.2, "impressions": 1891, "reach": 1849, "clicks": 57, "link_clicks": 59, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 31.0, "landing_page_view": 3.0}, {"date": "2026-03-08", "spend": 3158.11, "impressions": 2155, "reach": 2070, "clicks": 103, "link_clicks": 104, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 42.0, "landing_page_view": 3.0}, {"date": "2026-03-09", "spend": 4282.78, "impressions": 3116, "reach": 2933, "clicks": 163, "link_clicks": 165, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 28.0, "landing_page_view": 8.0}, {"date": "2026-03-10", "spend": 4307.67, "impressions": 3639, "reach": 3326, "clicks": 323, "link_clicks": 325, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 52.0, "landing_page_view": 15.0}, {"date": "2026-03-11", "spend": 2529.54, "impressions": 2325, "reach": 2220, "clicks": 231, "link_clicks": 237, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 37.0, "landing_page_view": 15.0}, {"date": "2026-03-12", "spend": 2341.08, "impressions": 2132, "reach": 2013, "clicks": 194, "link_clicks": 189, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 17.0, "landing_page_view": 4.0}, {"date": "2026-03-13", "spend": 2370.67, "impressions": 1939, "reach": 1903, "clicks": 175, "link_clicks": 180, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 22.0, "landing_page_view": 9.0}, {"date": "2026-03-14", "spend": 1983.68, "impressions": 1537, "reach": 1516, "clicks": 133, "link_clicks": 133, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 18.0, "landing_page_view": 10.0}, {"date": "2026-03-15", "spend": 2450.6, "impressions": 1971, "reach": 1871, "clicks": 158, "link_clicks": 157, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 29.0, "landing_page_view": 5.0}, {"date": "2026-03-16", "spend": 1998.88, "impressions": 1768, "reach": 1701, "clicks": 143, "link_clicks": 145, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 19.0, "landing_page_view": 2.0}, {"date": "2026-03-17", "spend": 2542.83, "impressions": 2385, "reach": 2280, "clicks": 176, "link_clicks": 176, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 19.0, "landing_page_view": 9.0}, {"date": "2026-03-18", "spend": 3152.08, "impressions": 2684, "reach": 2661, "clicks": 199, "link_clicks": 197, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 28.0, "landing_page_view": 8.0}, {"date": "2026-03-19", "spend": 3974.87, "impressions": 3679, "reach": 3545, "clicks": 251, "link_clicks": 251, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 28.0, "landing_page_view": 11.0}, {"date": "2026-03-20", "spend": 3303.03, "impressions": 3258, "reach": 3069, "clicks": 194, "link_clicks": 193, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 30.0, "landing_page_view": 6.0}, {"date": "2026-03-21", "spend": 3557.3, "impressions": 3304, "reach": 3175, "clicks": 218, "link_clicks": 219, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 41.0, "landing_page_view": 15.0}, {"date": "2026-03-22", "spend": 3094.97, "impressions": 3093, "reach": 3000, "clicks": 224, "link_clicks": 221, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 38.0, "landing_page_view": 11.0}, {"date": "2026-03-23", "spend": 2903.81, "impressions": 3043, "reach": 2947, "clicks": 172, "link_clicks": 169, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 20.0, "landing_page_view": 7.0}, {"date": "2026-03-24", "spend": 4948.16, "impressions": 4652, "reach": 4483, "clicks": 252, "link_clicks": 241, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 36.0, "landing_page_view": 9.0}, {"date": "2026-03-25", "spend": 3114.0299999999997, "impressions": 3141, "reach": 3034, "clicks": 231, "link_clicks": 222, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 29.0, "landing_page_view": 12.0}, {"date": "2026-03-26", "spend": 2396.07, "impressions": 2612, "reach": 2530, "clicks": 171, "link_clicks": 154, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 21.0, "landing_page_view": 3.0}, {"date": "2026-03-27", "spend": 2324.7599999999998, "impressions": 2313, "reach": 2241, "clicks": 136, "link_clicks": 127, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 19.0, "landing_page_view": 6.0}, {"date": "2026-03-28", "spend": 2209.3999999999996, "impressions": 2349, "reach": 2164, "clicks": 142, "link_clicks": 124, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 25.0, "landing_page_view": 6.0}, {"date": "2026-03-29", "spend": 2743.32, "impressions": 2840, "reach": 2760, "clicks": 178, "link_clicks": 155, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 31.0, "landing_page_view": 7.0}, {"date": "2026-03-30", "spend": 2435.6600000000003, "impressions": 2454, "reach": 2330, "clicks": 194, "link_clicks": 176, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 24.0, "landing_page_view": 8.0}, {"date": "2026-03-31", "spend": 2479.45, "impressions": 2250, "reach": 2142, "clicks": 116, "link_clicks": 102, "purchases": 0, "revenue": 0, "custom_conv": 0, "video_p100": 27.0, "landing_page_view": 4.0}]}, {"name": "NEKO | DELIVERY | 14.01.2026", "label": "Delivery", "color": "#45B7D1", "objective": "Ventas Delivery", "spend": 293040.51999999996, "impressions": 156836, "reach": 101858, "clicks": 860, "link_clicks": 481, "purchases": 163.0, "revenue": 10814870.0, "custom_conv": 0, "video_p100": 1368.0, "video_p25": 7134.0, "landing_page_view": 295.0, "wa_conversations": 11.0, "daily": [{"date": "2026-03-01", "spend": 15458.810000000001, "impressions": 8709, "reach": 5444, "clicks": 35, "link_clicks": 19, "purchases": 10.0, "revenue": 565170.0, "custom_conv": 0, "video_p100": 77.0, "landing_page_view": 13.0}, {"date": "2026-03-02", "spend": 14622.63, "impressions": 8989, "reach": 5223, "clicks": 30, "link_clicks": 19, "purchases": 2.0, "revenue": 105675.0, "custom_conv": 0, "video_p100": 87.0, "landing_page_view": 18.0}, {"date": "2026-03-03", "spend": 16758.04, "impressions": 8379, "reach": 5260, "clicks": 53, "link_clicks": 29, "purchases": 4.0, "revenue": 281180.0, "custom_conv": 0, "video_p100": 100.0, "landing_page_view": 20.0}, {"date": "2026-03-04", "spend": 15267.349999999999, "impressions": 7603, "reach": 4817, "clicks": 40, "link_clicks": 22, "purchases": 6.0, "revenue": 304160.0, "custom_conv": 0, "video_p100": 79.0, "landing_page_view": 12.0}, {"date": "2026-03-05", "spend": 11267.69, "impressions": 6267, "reach": 3910, "clicks": 39, "link_clicks": 21, "purchases": 4.0, "revenue": 366050.0, "custom_conv": 0, "video_p100": 47.0, "landing_page_view": 13.0}, {"date": "2026-03-06", "spend": 7774.199999999999, "impressions": 3723, "reach": 2502, "clicks": 24, "link_clicks": 15, "purchases": 13.0, "revenue": 896480.0, "custom_conv": 0, "video_p100": 42.0, "landing_page_view": 14.0}, {"date": "2026-03-07", "spend": 3951.29, "impressions": 2109, "reach": 1442, "clicks": 16, "link_clicks": 8, "purchases": 7.0, "revenue": 475800.0, "custom_conv": 0, "video_p100": 22.0, "landing_page_view": 6.0}, {"date": "2026-03-08", "spend": 11508.130000000001, "impressions": 7249, "reach": 4626, "clicks": 30, "link_clicks": 19, "purchases": 6.0, "revenue": 519300.0, "custom_conv": 0, "video_p100": 50.0, "landing_page_view": 13.0}, {"date": "2026-03-09", "spend": 6381.509999999999, "impressions": 3708, "reach": 2854, "clicks": 9, "link_clicks": 4, "purchases": 1.0, "revenue": 13200.0, "custom_conv": 0, "video_p100": 37.0, "landing_page_view": 2.0}, {"date": "2026-03-10", "spend": 9255.76, "impressions": 4932, "reach": 3052, "clicks": 24, "link_clicks": 12, "purchases": 2.0, "revenue": 51560.0, "custom_conv": 0, "video_p100": 46.0, "landing_page_view": 8.0}, {"date": "2026-03-11", "spend": 10685.98, "impressions": 4710, "reach": 3125, "clicks": 35, "link_clicks": 20, "purchases": 3.0, "revenue": 150160.0, "custom_conv": 0, "video_p100": 40.0, "landing_page_view": 16.0}, {"date": "2026-03-12", "spend": 9493.0, "impressions": 4144, "reach": 2570, "clicks": 24, "link_clicks": 11, "purchases": 4.0, "revenue": 184960.0, "custom_conv": 0, "video_p100": 45.0, "landing_page_view": 7.0}, {"date": "2026-03-13", "spend": 7750.82, "impressions": 2921, "reach": 1715, "clicks": 18, "link_clicks": 9, "purchases": 7.0, "revenue": 701540.0, "custom_conv": 0, "video_p100": 25.0, "landing_page_view": 6.0}, {"date": "2026-03-14", "spend": 4420.4400000000005, "impressions": 2517, "reach": 1726, "clicks": 23, "link_clicks": 12, "purchases": 3.0, "revenue": 136500.0, "custom_conv": 0, "video_p100": 26.0, "landing_page_view": 9.0}, {"date": "2026-03-15", "spend": 12039.039999999999, "impressions": 6656, "reach": 4028, "clicks": 26, "link_clicks": 16, "purchases": 2.0, "revenue": 130600.0, "custom_conv": 0, "video_p100": 43.0, "landing_page_view": 9.0}, {"date": "2026-03-16", "spend": 6607.24, "impressions": 3421, "reach": 2193, "clicks": 8, "link_clicks": 7, "purchases": 4.0, "revenue": 260900.0, "custom_conv": 0, "video_p100": 19.0, "landing_page_view": 5.0}, {"date": "2026-03-17", "spend": 10221.24, "impressions": 5338, "reach": 3052, "clicks": 29, "link_clicks": 17, "purchases": 6.0, "revenue": 332020.0, "custom_conv": 0, "video_p100": 55.0, "landing_page_view": 7.0}, {"date": "2026-03-18", "spend": 7873.699999999999, "impressions": 3805, "reach": 2210, "clicks": 15, "link_clicks": 9, "purchases": 3.0, "revenue": 162250.0, "custom_conv": 0, "video_p100": 45.0, "landing_page_view": 5.0}, {"date": "2026-03-19", "spend": 9318.73, "impressions": 4546, "reach": 3166, "clicks": 31, "link_clicks": 18, "purchases": 3.0, "revenue": 179600.0, "custom_conv": 0, "video_p100": 37.0, "landing_page_view": 9.0}, {"date": "2026-03-20", "spend": 9392.1, "impressions": 3887, "reach": 2593, "clicks": 34, "link_clicks": 14, "purchases": 7.0, "revenue": 465600.0, "custom_conv": 0, "video_p100": 42.0, "landing_page_view": 6.0}, {"date": "2026-03-21", "spend": 4046.21, "impressions": 2063, "reach": 1508, "clicks": 12, "link_clicks": 5, "purchases": 7.0, "revenue": 400820.0, "custom_conv": 0, "video_p100": 22.0, "landing_page_view": 4.0}, {"date": "2026-03-22", "spend": 9038.25, "impressions": 5818, "reach": 3632, "clicks": 47, "link_clicks": 29, "purchases": 4.0, "revenue": 231920.0, "custom_conv": 0, "video_p100": 55.0, "landing_page_view": 18.0}, {"date": "2026-03-23", "spend": 9594.43, "impressions": 5790, "reach": 3800, "clicks": 45, "link_clicks": 27, "purchases": 6.0, "revenue": 457600.0, "custom_conv": 0, "video_p100": 51.0, "landing_page_view": 17.0}, {"date": "2026-03-24", "spend": 8090.36, "impressions": 5204, "reach": 3882, "clicks": 27, "link_clicks": 15, "purchases": 6.0, "revenue": 385295.0, "custom_conv": 0, "video_p100": 30.0, "landing_page_view": 7.0}, {"date": "2026-03-25", "spend": 11239.71, "impressions": 6700, "reach": 4617, "clicks": 28, "link_clicks": 13, "purchases": 4.0, "revenue": 378650.0, "custom_conv": 0, "video_p100": 35.0, "landing_page_view": 4.0}, {"date": "2026-03-26", "spend": 8619.130000000001, "impressions": 4355, "reach": 3164, "clicks": 25, "link_clicks": 12, "purchases": 3.0, "revenue": 211000.0, "custom_conv": 0, "video_p100": 33.0, "landing_page_view": 1.0}, {"date": "2026-03-27", "spend": 8962.460000000001, "impressions": 4032, "reach": 2607, "clicks": 31, "link_clicks": 17, "purchases": 12.0, "revenue": 904520.0, "custom_conv": 0, "video_p100": 37.0, "landing_page_view": 10.0}, {"date": "2026-03-28", "spend": 3949.65, "impressions": 2294, "reach": 1601, "clicks": 13, "link_clicks": 8, "purchases": 9.0, "revenue": 577500.0, "custom_conv": 0, "video_p100": 26.0, "landing_page_view": 3.0}, {"date": "2026-03-29", "spend": 12643.05, "impressions": 8480, "reach": 5740, "clicks": 46, "link_clicks": 27, "purchases": 10.0, "revenue": 689610.0, "custom_conv": 0, "video_p100": 53.0, "landing_page_view": 17.0}, {"date": "2026-03-30", "spend": 8046.52, "impressions": 4858, "reach": 3294, "clicks": 20, "link_clicks": 14, "purchases": 1.0, "revenue": 13900.0, "custom_conv": 0, "video_p100": 28.0, "landing_page_view": 6.0}, {"date": "2026-03-31", "spend": 8763.05, "impressions": 3629, "reach": 2505, "clicks": 23, "link_clicks": 13, "purchases": 4.0, "revenue": 281350.0, "custom_conv": 0, "video_p100": 34.0, "landing_page_view": 10.0}]}], "adsets": [{"name": "BELGRANO | BROAD", "campaign": "Reservas", "campaign_color": "#FF6B6B", "spend": 173592.3, "impressions": 68334, "reach": 54354, "clicks": 1330, "link_clicks": 514, "cpm": 2540.35, "ctr": 0.75, "cpc": 337.73, "result": 17.0, "cost_per_result": 10211.31, "revenue": 4600.0, "roas": 0.03}, {"name": "DEVOTO | BROAD", "campaign": "Reservas", "campaign_color": "#FF6B6B", "spend": 162083.49999999997, "impressions": 55422, "reach": 46134, "clicks": 1142, "link_clicks": 447, "cpm": 2924.53, "ctr": 0.81, "cpc": 362.6, "result": 8.0, "cost_per_result": 20260.44, "revenue": 2000.0, "roas": 0.01}, {"name": "V CRESPO | BROAD | 14.01", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 141334.04000000004, "impressions": 74279, "reach": 51794, "clicks": 473, "link_clicks": 256, "cpm": 1902.75, "ctr": 0.34, "cpc": 552.09, "result": 83.0, "cost_per_result": 1702.82, "revenue": 5097935.0, "roas": 36.07}, {"name": "BELGRANO | BROAD | 14.01", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 126106.46999999999, "impressions": 68013, "reach": 42425, "clicks": 303, "link_clicks": 178, "cpm": 1854.15, "ctr": 0.26, "cpc": 708.46, "result": 77.0, "cost_per_result": 1637.75, "revenue": 5446485.0, "roas": 43.19}, {"name": "BROAD", "campaign": "Tr\u00e1fico", "campaign_color": "#4ECDC4", "spend": 91571.93999999994, "impressions": 79075, "reach": 75793, "clicks": 5065, "link_clicks": 4967, "cpm": 1158.04, "ctr": 6.28, "cpc": 18.44, "result": 0, "cost_per_result": 0, "revenue": 0, "roas": 0.0}, {"name": "V CRESPO | BROAD", "campaign": "Reservas", "campaign_color": "#FF6B6B", "spend": 42103.29999999999, "impressions": 13425, "reach": 11494, "clicks": 274, "link_clicks": 116, "cpm": 3136.19, "ctr": 0.86, "cpc": 362.96, "result": 0, "cost_per_result": 0, "revenue": 0, "roas": 0.0}, {"name": "DEVOTO  | BROAD | 14.01", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 25600.010000000002, "impressions": 14544, "reach": 7639, "clicks": 84, "link_clicks": 47, "cpm": 1760.18, "ctr": 0.32, "cpc": 544.68, "result": 3.0, "cost_per_result": 8533.34, "revenue": 270450.0, "roas": 10.56}], "ads": [{"ad_id": "120243296350260255", "name": "NEKO006 | VIDEO | UGC SOFIA", "campaign": "Reservas", "campaign_color": "#FF6B6B", "spend": 106969.51, "impressions": 49712, "cpm": 2151.78, "ctr": 0.77, "result": 11.0, "revenue": 3100.0, "hook_rate": 5.2, "hold_rate": 21.5, "thumbnail": "https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/628898558_906744352002581_2406316621984394841_n.jpg?_nc_cat=100&ccb=1-7&_nc_ohc=qTetkKcvuXsQ7kNvwFH_BeV&_nc_oc=AdogNdp0chrWZ7Z9Pqj-rqwzrNnFZi7RlK_G_REkl5tDB6LO_iOGdXI0jAVFjT7k-8kSKvJaqaPxW_10MFAy4Src&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQE1RAFS5-v4QX6KU49Z_1FV56Tyvy4f_TcYChQego0o4MevrbgymeHav1S1RYE-bGDCST7tG13QAA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af09HVKwVap02J_7aHUGOR-47bBPwAuzqa58alEusHkY8g&oe=69D60BCA"}, {"ad_id": "120241964197290255", "name": "NEKO001 | VIDEO | QUERES SUSHI", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 99760.25, "impressions": 52257, "cpm": 1909.03, "ctr": 0.26, "result": 70.0, "revenue": 5099065.0, "hook_rate": 6.2, "hold_rate": 19.3, "thumbnail": "https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/561291950_1337240994857773_1529279863237183673_n.jpg?_nc_cat=101&ccb=1-7&_nc_ohc=M6myhcJOLBwQ7kNvwGW-ANp&_nc_oc=AdpAoyu-iKZ75OMXKJftVrTsWPpt9wf5NP0MwvrE8lXtaXOmvBFKic3B5BBvg6bDfoG8oqR_yIpxRA1NLlI06YNA&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGir1kR8hrzEd4VopQX-EtkE1yQmcC9VDREoPeTtPccotw-egOW08zaHCl-tNa-NcKKkkcH-AHGEg&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af3tydZjCDVUsvZB38gMDETCntr_z6hf_daEC5nAuWucDQ&oe=69D61BF9"}, {"ad_id": "120242119193750255", "name": "NEKO010 | VIDEO | ARTE DE LO SIMPLE", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 85823.02, "impressions": 42543, "cpm": 2017.32, "ctr": 0.32, "result": 56.0, "revenue": 3359415.0, "hook_rate": 3.7, "hold_rate": 21.2, "thumbnail": "https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/633403212_1430148398605267_3868004728942505555_n.jpg?_nc_cat=111&ccb=1-7&_nc_ohc=GxL8eVBEtQsQ7kNvwG73UGv&_nc_oc=AdrYNpb51z54dNkkHNZinTCrUCM6_2pKRUyJOrV2i_EfTyJY3bYX2NEQi_yamqeigJBNi5uI1PdkLuPxTNlN9cws&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGjwXmRHLL00ELOMY4txkFTW-jScalXXcJ4J9bTsfpnsuQYjkmy2G9HEOPunVZzEzAaNYccAh7w7Q&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af1naY-5W3O-j2MHo6LPIvmNnuocrV8V7XvpSs-tT7MOoA&oe=69D62D77"}, {"ad_id": "120243296350210255", "name": "NEKO006 | VIDEO | UGC SOFIA", "campaign": "Reservas", "campaign_color": "#FF6B6B", "spend": 75174.89, "impressions": 30822, "cpm": 2439.0, "ctr": 0.88, "result": 4.0, "revenue": 800.0, "hook_rate": 5.6, "hold_rate": 22.3, "thumbnail": "https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/628898558_906744352002581_2406316621984394841_n.jpg?_nc_cat=100&ccb=1-7&_nc_ohc=qTetkKcvuXsQ7kNvwFH_BeV&_nc_oc=AdogNdp0chrWZ7Z9Pqj-rqwzrNnFZi7RlK_G_REkl5tDB6LO_iOGdXI0jAVFjT7k-8kSKvJaqaPxW_10MFAy4Src&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGTpqXKbJsd9eGJRqDpkypMFu26002lx93RkB2qXeCFNS1VJKEq4194PLRWsiuVu7HdAc8IsMMbiQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af0BXiX7t_DOV6LXrutmf1HCgC3uAisr38QOXWRq5wMVlw&oe=69D60BCA"}, {"ad_id": "120243296350230255", "name": "NEKO009 | VIDEO | NORITACOS", "campaign": "Reservas", "campaign_color": "#FF6B6B", "spend": 72831.32, "impressions": 20653, "cpm": 3526.43, "ctr": 0.77, "result": 2.0, "revenue": 400.0, "hook_rate": 6.0, "hold_rate": 10.6, "thumbnail": "https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/629324914_872405159186746_5479055676042627506_n.jpg?_nc_cat=110&ccb=1-7&_nc_ohc=_ATWadfxbgAQ7kNvwFTdNga&_nc_oc=Adqmnli_Zv_7irWyUz5-8AtP8rpZXXByImRK--ZUxpMIG3w0efkOZKGiFIRFQwI5y0H0nA_TDn3qhjG6X7kOUqSV&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQEfge7tcBVCUDjeyop17Rgz8PwOuRYlJ-XzSYw5mH006nrwXqF46abWyJK5nIDBxNkKV4lK38fsng&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af34BS9cUW8zRrkiNa20fHQnFhxAIHaS_01xmvghOEgZsQ&oe=69D62FF4"}, {"ad_id": "120242437722240255", "name": "NEKO014 | VIDEO | SIN TACC", "campaign": "Tr\u00e1fico", "campaign_color": "#4ECDC4", "spend": 65554.35, "impressions": 61038, "cpm": 1073.99, "ctr": 6.93, "result": 0, "revenue": 0, "hook_rate": 11.7, "hold_rate": 8.6, "thumbnail": "https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/638971058_920858210435233_3472518835796608445_n.jpg?_nc_cat=104&ccb=1-7&_nc_ohc=UM0xE3dEx5gQ7kNvwH0axgW&_nc_oc=AdqWpVXO-y9gy3qoxp5WqybdUkRGoU3QGyDjPUyMWg3QT9AvrHvFdPxdsrtKhSKsrAI7A2xVRA1K9dU8wMuGD1A-&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQHmgAWkmk9vDHQTXNKLwJqS4CEl7Jra13pifNfgullO7_XVVfmkbt2qi4R7JRKlwvvoppUpYxdFSA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af2ChAXFRF-snJrYGlwJ-SnhFOlxnOr0kaF21CNaw2anFg&oe=69D6224E"}, {"ad_id": "120243296350090255", "name": "NEKO009 | VIDEO | NORITACOS", "campaign": "Reservas", "campaign_color": "#FF6B6B", "spend": 55105.09, "impressions": 12901, "cpm": 4271.38, "ctr": 0.77, "result": 6.0, "revenue": 1500.0, "hook_rate": 5.5, "hold_rate": 10.9, "thumbnail": "https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/629324914_872405159186746_5479055676042627506_n.jpg?_nc_cat=110&ccb=1-7&_nc_ohc=_ATWadfxbgAQ7kNvwFTdNga&_nc_oc=Adqmnli_Zv_7irWyUz5-8AtP8rpZXXByImRK--ZUxpMIG3w0efkOZKGiFIRFQwI5y0H0nA_TDn3qhjG6X7kOUqSV&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQFWwTJvfULu85TBW5uWi9eeZgPen6NqBO7Af8dnt6ZooGPJUjcPbicYqvgyqrSteyyJyiD9_2I3SQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af2K_iu8I8_KfucVbQ2-0oDay7naw9yAPqK5vhNbftbHnw&oe=69D62FF4"}, {"ad_id": "120243296350370255", "name": "NEKO009 | VIDEO | NORITACOS - Copia", "campaign": "Reservas", "campaign_color": "#FF6B6B", "spend": 35317.62, "impressions": 9920, "cpm": 3560.24, "ctr": 0.95, "result": 0, "revenue": 0, "hook_rate": 5.2, "hold_rate": 9.8, "thumbnail": "https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/629324914_872405159186746_5479055676042627506_n.jpg?_nc_cat=110&ccb=1-7&_nc_ohc=_ATWadfxbgAQ7kNvwFTdNga&_nc_oc=Adqmnli_Zv_7irWyUz5-8AtP8rpZXXByImRK--ZUxpMIG3w0efkOZKGiFIRFQwI5y0H0nA_TDn3qhjG6X7kOUqSV&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQEcZHaeS-bMFtLjA21eWuB42IiJrC5UjxxQOiQedDzMkQ8PYnV5C10x7p8RikJIrchjUXMbUL7fcw&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af1VJykA_N-ZjZZdZgmbKJsDVn6FZmU3XI1pHLytEnaOBQ&oe=69D62FF4"}, {"ad_id": "120242437827660255", "name": "NEKO016 | VIDEO | NORITACOS", "campaign": "Tr\u00e1fico", "campaign_color": "#4ECDC4", "spend": 24345.31000000001, "impressions": 16814, "cpm": 1447.92, "ctr": 4.15, "result": 0, "revenue": 0, "hook_rate": 15.5, "hold_rate": 12.3, "thumbnail": "https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/629324914_872405159186746_5479055676042627506_n.jpg?_nc_cat=110&ccb=1-7&_nc_ohc=_ATWadfxbgAQ7kNvwFTdNga&_nc_oc=Adqmnli_Zv_7irWyUz5-8AtP8rpZXXByImRK--ZUxpMIG3w0efkOZKGiFIRFQwI5y0H0nA_TDn3qhjG6X7kOUqSV&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQHYkQBTyEHFrg5ZlnGgm61oNYnRHLgy1JcGMOKJlvWSarCAfGf3L31P3EmxDmcL4qR7682faHBITw&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af09eRGfoUijfRorrWDAKDMoFz2-AzLa1F9fbkAZ1AxwAg&oe=69D62FF4"}, {"ad_id": "120241967355330255", "name": "NEKO004 | VIDEO | VOZ LOCUTOR", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 22388.56, "impressions": 12181, "cpm": 1837.99, "ctr": 0.41, "result": 17.0, "revenue": 1054670.0, "hook_rate": 4.6, "hold_rate": 18.4, "thumbnail": "https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/629461020_3442075212606478_3139552593833921620_n.jpg?_nc_cat=109&ccb=1-7&_nc_ohc=QWZQvnQOdyUQ7kNvwGNSJ1n&_nc_oc=AdrRCSsJq29iL-GClQSwwnHNIYD60kjrR6d37CbUOhv4JaW8t_FijRc9HiDutMjlFIrjHvQ93YsiPPfsGlQvFALT&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGHOqWL0XLhYwWhUs7I2tR42Oug1eSFFhl5VdiiCp1-mT1xHIy5Scok81RbNTc84wZRYtXQjjWoFw&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af2ADMeTzu9QA-1PxnBTvmWZWkJGyeTvX7D1vwQ9fVQuyg&oe=69D63D23"}, {"ad_id": "120242119193780255", "name": "NEKO010 | VIDEO | ARTE DE LO SIMPLE", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 22004.100000000002, "impressions": 12262, "cpm": 1794.5, "ctr": 0.3, "result": 3.0, "revenue": 270450.0, "hook_rate": 3.6, "hold_rate": 20.9, "thumbnail": "https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/633403212_1430148398605267_3868004728942505555_n.jpg?_nc_cat=111&ccb=1-7&_nc_ohc=GxL8eVBEtQsQ7kNvwG73UGv&_nc_oc=AdrYNpb51z54dNkkHNZinTCrUCM6_2pKRUyJOrV2i_EfTyJY3bYX2NEQi_yamqeigJBNi5uI1PdkLuPxTNlN9cws&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQEld4rjTb_bgQLXt4EYhY5ul8YwivbpMI70H1q6S3abPfPvtp6xlq8n0c4ztWW2AvYiu050o4sBhg&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af0I2Ma-LohCv27iOv7SfMdeLG-oEX_303HrboBcuZiJ_g&oe=69D62D77"}, {"ad_id": "120241967355310255", "name": "NEKO003 | PLACA | PIEZAS BARRA", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 16879.74, "impressions": 11619, "cpm": 1452.77, "ctr": 0.37, "result": 7.0, "revenue": 565150.0, "hook_rate": 0.0, "hold_rate": 0, "thumbnail": "https://scontent.faep22-1.fna.fbcdn.net/v/t45.1600-4/560671931_122190022538292278_264451973980322386_n.jpg?_nc_cat=102&ccb=1-7&_nc_ohc=3zRbx8xisHkQ7kNvwGxQgGl&_nc_oc=AdqF7mVpQzGoLA2_zqKA3w9qGbSDJZP7PejXWpRwlhXS4GUGZ339s_lQlYJTgme15idKZUZlZdmVaq9X1yx3W16l&_nc_zt=1&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQHW5qsVIvB-5kP9N8aLtSelmIh9YbcRIsDaFaTrI-ylVf3f8IALluhSMDqS8q2Juc66t5jKac2vGg&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=52f3c4&_nc_sid=58080a&oh=00_Af0TSpvCOKrBhhLQDWJaFno3lH2ONcj2QpTVPV8vS_b1yA&oe=69D62C66"}, {"ad_id": "120241966762090255", "name": "NEKO004 | VIDEO | VOZ LOCUTOR", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 16048.5, "impressions": 10264, "cpm": 1563.57, "ctr": 0.29, "result": 7.0, "revenue": 347420.0, "hook_rate": 3.1, "hold_rate": 18.3, "thumbnail": "https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/629371828_1861833294476764_3729569741300772457_n.jpg?_nc_cat=105&ccb=1-7&_nc_ohc=9BltdQk59awQ7kNvwGAoYWC&_nc_oc=AdrEmL2En2kE5jjHzgtn8jr7dPxNvTtZ1jGLDmeC7a_RhKdyuqPcaYIOYMrXzry65f30BayU_9gJIuZKW_vlqm8X&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGA728NDSOlOfczt3iDWOp3s_CfugockVqjMhZxLIvdVE0ej9If7xU-4CmhJp4qAcDP-2Qmk6N5tw&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=4c1fc5&_nc_sid=58080a&oh=00_Af0IAajirFOeUhc1er6lHUg0Lkx_ct-d-4VBn3kuIx2WBA&oe=69D6288B"}, {"ad_id": "120243296350340255", "name": "NEKO008 | VIDEO | VINO", "campaign": "Reservas", "campaign_color": "#FF6B6B", "spend": 9443.69, "impressions": 2054, "cpm": 4597.71, "ctr": 0.29, "result": 0, "revenue": 0, "hook_rate": 5.7, "hold_rate": 22.9, "thumbnail": "https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/561435345_660574750114679_2515611818501460531_n.jpg?_nc_cat=111&ccb=1-7&_nc_ohc=8ROie2EKaSMQ7kNvwGFtgec&_nc_oc=AdqBLo3yJPwsiU7YxN2-RN-l36Cp1-yQUEWI5J5zl5Ax8g5HmllIiSUYJRTHJB4xDUNphdZHQMk1Pe32Ak-2U4h1&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGohDWGNuIcWliWM9t8tKSu92rOriuPUZRlDl5R95QdoHnioSNNkUuXBnWqOjsrwedcCP0ITloKGQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af2aq27tWgzOY3t3nithhIXO960djS0cOj54oi-6sib9Lg&oe=69D6380E"}, {"ad_id": "120242119193760255", "name": "NEKO011 | VIDEO | PLAYA", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 9325.880000000001, "impressions": 3674, "cpm": 2538.35, "ctr": 0.38, "result": 2.0, "revenue": 96700.0, "hook_rate": 3.6, "hold_rate": 23.9, "thumbnail": "https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/628790504_1207842127996699_7303344564059853630_n.jpg?_nc_cat=101&ccb=1-7&_nc_ohc=Q7y8Wamwp8oQ7kNvwHmyx11&_nc_oc=Adr6lfYI9HlhKSewULG_tvCO76dDTT_2aK_RQ9HCm4iUaHcsRJjmunyxdjmEN5r_2NrX6DFlhkwypiOq6QiJvwzI&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQHcn8iPxt8EXpleuVE-i2hLKsr7LX7JvpfhV3DWGXWMTHUq7Z-q_2iJhRo4njs7xozK8Ci0pY2ExQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af3mi2iYdOaXbpi8YHTPGmPWNgTfdR8MAmk-QnB2t1uk1w&oe=69D63E46"}, {"ad_id": "120243296350180255", "name": "NEKO015 | VIDEO | MEJORES PIEZAS - Copia", "campaign": "Reservas", "campaign_color": "#FF6B6B", "spend": 9165.86, "impressions": 4841, "cpm": 1893.38, "ctr": 0.5, "result": 0, "revenue": 0, "hook_rate": 11.2, "hold_rate": 18.6, "thumbnail": "https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/637524767_858893207150028_2495718148482088246_n.jpg?_nc_cat=100&ccb=1-7&_nc_ohc=W9JI-dOfFlYQ7kNvwFKJ2Zg&_nc_oc=AdplTiGbyS638ng6hzpubp08BAKVvIKAenoQoxRGaEpL6U7NVEBhRU8V4Ep3oS36xvjnp0bDV48Qevv6giokKkOR&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGBwxitagJba8UD4zpFgg4Dkh8IpUMD-7nVhcdSnRokLAi4XHV_iEC3ft2OKZgP1AWnlulQnddy0Q&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af0cT6as-3MZ56pUHxCt8kPOoZ_0b9IHA_ZspJtrEdsK8A&oe=69D64147"}, {"ad_id": "120241964052280255", "name": "NEKO002 | VIDEO | CAJA ARMADA", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 4402.349999999999, "impressions": 2665, "cpm": 1651.91, "ctr": 0.26, "result": 0, "revenue": 0, "hook_rate": 13.3, "hold_rate": 12.7, "thumbnail": "https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/561291950_1337240994857773_1529279863237183673_n.jpg?_nc_cat=101&ccb=1-7&_nc_ohc=M6myhcJOLBwQ7kNvwGW-ANp&_nc_oc=AdpAoyu-iKZ75OMXKJftVrTsWPpt9wf5NP0MwvrE8lXtaXOmvBFKic3B5BBvg6bDfoG8oqR_yIpxRA1NLlI06YNA&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQFgPsDZ4Yr_reRSp1fwGdpaHdrN-NpXuc4VTZBJXya6ZzHD2upSjESwOn10_PuLP75AUHQT3nQICA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af3NU4YThFDU9d1r755A-XWL8vPFd6IN-hAKpTjQI0ZMYw&oe=69D61BF9"}, {"ad_id": "120241967355340255", "name": "NEKO002 | VIDEO | CAJA ARMADA", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 4236.94, "impressions": 2430, "cpm": 1743.6, "ctr": 0.25, "result": 1.0, "revenue": 22000.0, "hook_rate": 10.4, "hold_rate": 11.9, "thumbnail": "https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/561291950_1337240994857773_1529279863237183673_n.jpg?_nc_cat=101&ccb=1-7&_nc_ohc=M6myhcJOLBwQ7kNvwGW-ANp&_nc_oc=AdpAoyu-iKZ75OMXKJftVrTsWPpt9wf5NP0MwvrE8lXtaXOmvBFKic3B5BBvg6bDfoG8oqR_yIpxRA1NLlI06YNA&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQEw-CSmUJ7oeK6Ge_NhJY-YPZczkIexghZ8moH65r5szMJeM84_vwGKDbmGM9sq7nkke9nsMjRTZQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af3unqLUWYLmWTB_0Q-CE58VcUWZEtdr5LbA7lfpNQUZUQ&oe=69D61BF9"}, {"ad_id": "120243296350160255", "name": "NEKO015 | VIDEO | MEJORES PIEZAS", "campaign": "Reservas", "campaign_color": "#FF6B6B", "spend": 3966.91, "impressions": 1626, "cpm": 2439.67, "ctr": 0.37, "result": 2.0, "revenue": 800.0, "hook_rate": 6.6, "hold_rate": 17.6, "thumbnail": "https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/637524767_858893207150028_2495718148482088246_n.jpg?_nc_cat=100&ccb=1-7&_nc_ohc=W9JI-dOfFlYQ7kNvwFKJ2Zg&_nc_oc=AdplTiGbyS638ng6hzpubp08BAKVvIKAenoQoxRGaEpL6U7NVEBhRU8V4Ep3oS36xvjnp0bDV48Qevv6giokKkOR&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQEU4G9bjZgHMqNFGMyAIqPBxoSHDxBz-_4kH6K0qygTlxOvLpI3slA1OZYXuAZ7DoXI_Lrligeq6w&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af1xzAZG6398vePql4_S6ZiYznHWRDAgzw9813bFsKaS8A&oe=69D64147"}, {"ad_id": "120242119126460255", "name": "NEKO011 | VIDEO | PLAYA", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 3652.53, "impressions": 1485, "cpm": 2459.62, "ctr": 0.27, "result": 0, "revenue": 0, "hook_rate": 4.4, "hold_rate": 24.6, "thumbnail": "https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/628790504_1207842127996699_7303344564059853630_n.jpg?_nc_cat=101&ccb=1-7&_nc_ohc=Q7y8Wamwp8oQ7kNvwHmyx11&_nc_oc=Adr6lfYI9HlhKSewULG_tvCO76dDTT_2aK_RQ9HCm4iUaHcsRJjmunyxdjmEN5r_2NrX6DFlhkwypiOq6QiJvwzI&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGYgTew0U2fJJQa-jx9mc0Jfkx0J4dyMcAP3t2DFPCoNxFN7Z80XXR-FSLxfh-NlE5BA0L9yGUbWQ&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af33lRfOEsPrQ9uv_ni7QKDmH9X2ANW_og7HjoIFt4cMBQ&oe=69D63E46"}, {"ad_id": "120243296350190255", "name": "NEKO006 | VIDEO | UGC SOFIA", "campaign": "Reservas", "campaign_color": "#FF6B6B", "spend": 3388.6299999999997, "impressions": 1504, "cpm": 2253.08, "ctr": 0.86, "result": 0, "revenue": 0, "hook_rate": 7.2, "hold_rate": 29.4, "thumbnail": "https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/628898558_906744352002581_2406316621984394841_n.jpg?_nc_cat=100&ccb=1-7&_nc_ohc=qTetkKcvuXsQ7kNvwFH_BeV&_nc_oc=AdogNdp0chrWZ7Z9Pqj-rqwzrNnFZi7RlK_G_REkl5tDB6LO_iOGdXI0jAVFjT7k-8kSKvJaqaPxW_10MFAy4Src&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQG2DLwvDNQ5b2Ya0sX7WxDkES8vZD8gDgnXCloiWhd3qs5HfUN9eL-vOmvx1ZnJNf44RWqlahye9A&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af3eq6s1pIoVEHgb2wwdjB08Q4WjMwkiwjLTBrIig3FW0A&oe=69D60BCA"}, {"ad_id": "120243296350250255", "name": "NEKO007 | VIDEO | NIKKEI", "campaign": "Reservas", "campaign_color": "#FF6B6B", "spend": 2688.9300000000003, "impressions": 1785, "cpm": 1506.4, "ctr": 0.5, "result": 0, "revenue": 0, "hook_rate": 6.0, "hold_rate": 15.0, "thumbnail": "https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/649133103_26080118661598263_118668982308321142_n.jpg?_nc_cat=111&ccb=1-7&_nc_ohc=QZRU291Tjk8Q7kNvwG8vLHw&_nc_oc=AdoNossKNFPb8UivtXzjgj_FXtvta0BRmD_2KSbIPsXYR6VHArXcg6-gO0gZtG-7ajkuZcjQGeJUbN3PMIInsGs7&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQHgJ1TLIz1YquqjXfYMWJ09jrtscF_QoL36re2NgDQZhFru8S__s9i5VlLDHZL0QUUwGRtPss13eA&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=a7ce7f&_nc_sid=58080a&oh=00_Af06f5nUknK8pZc9vzb0NwkabQM7QUOAm54Z6y9kvJVjZg&oe=69D62BE1"}, {"ad_id": "120241967349320255", "name": "NEKO004 | VIDEO | VOZ LOCUTOR", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 2515.7000000000003, "impressions": 1640, "cpm": 1533.96, "ctr": 0.37, "result": 0, "revenue": 0, "hook_rate": 3.8, "hold_rate": 12.9, "thumbnail": "https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/629371828_1861833294476764_3729569741300772457_n.jpg?_nc_cat=105&ccb=1-7&_nc_ohc=9BltdQk59awQ7kNvwGAoYWC&_nc_oc=AdrEmL2En2kE5jjHzgtn8jr7dPxNvTtZ1jGLDmeC7a_RhKdyuqPcaYIOYMrXzry65f30BayU_9gJIuZKW_vlqm8X&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQGA728NDSOlOfczt3iDWOp3s_CfugockVqjMhZxLIvdVE0ej9If7xU-4CmhJp4qAcDP-2Qmk6N5tw&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=4c1fc5&_nc_sid=58080a&oh=00_Af0IAajirFOeUhc1er6lHUg0Lkx_ct-d-4VBn3kuIx2WBA&oe=69D6288B"}, {"ad_id": "120241967355320255", "name": "NEKO001 | VIDEO | QUERES SUSHI", "campaign": "Delivery", "campaign_color": "#45B7D1", "spend": 2033.6200000000003, "impressions": 1407, "cpm": 1445.36, "ctr": 0.36, "result": 0, "revenue": 0, "hook_rate": 6.9, "hold_rate": 19.6, "thumbnail": "https://scontent.faep22-1.fna.fbcdn.net/v/t15.5256-10/561291950_1337240994857773_1529279863237183673_n.jpg?_nc_cat=101&ccb=1-7&_nc_ohc=M6myhcJOLBwQ7kNvwGW-ANp&_nc_oc=AdpAoyu-iKZ75OMXKJftVrTsWPpt9wf5NP0MwvrE8lXtaXOmvBFKic3B5BBvg6bDfoG8oqR_yIpxRA1NLlI06YNA&_nc_zt=23&_nc_ht=scontent.faep22-1.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQFte_CXhQkqRMSX8Dxm_0dPk3xEERi4RGW6slrmaU_p6Njnh0uFRN2ER5g2P8ACex2AQ83dG5Zb0A&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=b696e2&_nc_sid=58080a&oh=00_Af27aB1N7YGu1i2ghO4zagyHa_uUFGjw0LWeaVGCeOUWow&oe=69D61BF9"}, {"ad_id": "120242434141260255", "name": "NEKO012 | VIDEO | TRUCHA", "campaign": "Tr\u00e1fico", "campaign_color": "#4ECDC4", "spend": 1304.23, "impressions": 919, "cpm": 1419.18, "ctr": 2.83, "result": 0, "revenue": 0, "hook_rate": 18.9, "hold_rate": 12.1, "thumbnail": "https://scontent.faep11-2.fna.fbcdn.net/v/t15.5256-10/637751361_1713264192987873_7729120589498506416_n.jpg?_nc_cat=109&ccb=1-7&_nc_ohc=euocbxRoWQEQ7kNvwEZdcJk&_nc_oc=Ado-lCxodfRv-dMGtVDvIz-KTTpMDNft4oNVP0yOTD14wt_ntc6gW6S3SUAh1DKRXca9OX1QNONbb8rwGYtzyMi0&_nc_zt=23&_nc_ht=scontent.faep11-2.fna&edm=AOgd6ZUEAAAA&_nc_gid=U8uiNu1Ej2FSKv_8LA682w&_nc_tpa=Q5bMBQFZmx7xma6K2t8Ae2eiQulACXVM4vPXYHLSTrNz3WVeruooK5x3wyH-hF6z60drn2_49R_hyt0P_w&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=5fad0e&_nc_sid=58080a&oh=00_Af3dji1qjx2ncKFA4CM5TUMA_O4Nn9SnYvWjEk0JS3w4jg&oe=69D6434F"}], "demographics": [{"age": "18-24", "gender": "Mujeres", "gender_raw": "female", "spend": 38929.69, "impressions": 27879, "clicks": 667, "purchases": 9.0, "revenue": 434857.69, "custom_conv": 3.0}, {"age": "18-24", "gender": "Hombres", "gender_raw": "male", "spend": 12236.21, "impressions": 8516, "clicks": 164, "purchases": 4.0, "revenue": 266600.0, "custom_conv": 1.0}, {"age": "18-24", "gender": "Sin dato", "gender_raw": "unknown", "spend": 736.1800000000001, "impressions": 509, "clicks": 14, "purchases": 1.0, "revenue": 29500.0, "custom_conv": 0}, {"age": "25-34", "gender": "Mujeres", "gender_raw": "female", "spend": 223132.2, "impressions": 120511, "clicks": 2326, "purchases": 51.0, "revenue": 3098545.77, "custom_conv": 2.0}, {"age": "25-34", "gender": "Hombres", "gender_raw": "male", "spend": 91030.20000000001, "impressions": 59505, "clicks": 708, "purchases": 24.0, "revenue": 1235196.15, "custom_conv": 6.0}, {"age": "25-34", "gender": "Sin dato", "gender_raw": "unknown", "spend": 1773.6, "impressions": 959, "clicks": 20, "purchases": 0, "revenue": 0, "custom_conv": 0}, {"age": "35-44", "gender": "Mujeres", "gender_raw": "female", "spend": 146520.72, "impressions": 58161, "clicks": 1628, "purchases": 53.0, "revenue": 3070145.0, "custom_conv": 6.0}, {"age": "35-44", "gender": "Hombres", "gender_raw": "male", "spend": 64969.270000000004, "impressions": 33822, "clicks": 525, "purchases": 18.0, "revenue": 1202645.38, "custom_conv": 2.0}, {"age": "35-44", "gender": "Sin dato", "gender_raw": "unknown", "spend": 2084.6, "impressions": 1006, "clicks": 20, "purchases": 2.0, "revenue": 104000.0, "custom_conv": 0}, {"age": "45-54", "gender": "Mujeres", "gender_raw": "female", "spend": 85193.84, "impressions": 28483, "clicks": 1232, "purchases": 13.0, "revenue": 532770.0, "custom_conv": 3.0}, {"age": "45-54", "gender": "Hombres", "gender_raw": "male", "spend": 31327.2, "impressions": 13000, "clicks": 303, "purchases": 5.0, "revenue": 324660.0, "custom_conv": 0}, {"age": "45-54", "gender": "Sin dato", "gender_raw": "unknown", "spend": 2011.31, "impressions": 798, "clicks": 20, "purchases": 1.0, "revenue": 200.0, "custom_conv": 1.0}, {"age": "55-64", "gender": "Mujeres", "gender_raw": "female", "spend": 33842.85, "impressions": 10344, "clicks": 576, "purchases": 2.0, "revenue": 133150.0, "custom_conv": 0}, {"age": "55-64", "gender": "Hombres", "gender_raw": "male", "spend": 13760.41, "impressions": 4383, "clicks": 146, "purchases": 1.0, "revenue": 60400.0, "custom_conv": 0}, {"age": "55-64", "gender": "Sin dato", "gender_raw": "unknown", "spend": 235.99, "impressions": 105, "clicks": 3, "purchases": 0, "revenue": 0, "custom_conv": 0}, {"age": "65+", "gender": "Mujeres", "gender_raw": "female", "spend": 11248.800000000001, "impressions": 3743, "clicks": 281, "purchases": 4.0, "revenue": 328800.0, "custom_conv": 0}, {"age": "65+", "gender": "Hombres", "gender_raw": "male", "spend": 3202.27, "impressions": 1285, "clicks": 35, "purchases": 0, "revenue": 0, "custom_conv": 0}, {"age": "65+", "gender": "Sin dato", "gender_raw": "unknown", "spend": 60.629999999999995, "impressions": 45, "clicks": 3, "purchases": 0, "revenue": 0, "custom_conv": 0}, {"age": "Unknown", "gender": "Mujeres", "gender_raw": "female", "spend": 80.16, "impressions": 21, "clicks": 0, "purchases": 0, "revenue": 0, "custom_conv": 0}, {"age": "Unknown", "gender": "Hombres", "gender_raw": "male", "spend": 12.25, "impressions": 16, "clicks": 0, "purchases": 0, "revenue": 0, "custom_conv": 0}, {"age": "Unknown", "gender": "Sin dato", "gender_raw": "unknown", "spend": 3.18, "impressions": 1, "clicks": 0, "purchases": 0, "revenue": 0, "custom_conv": 0}], "total_spend": 762391.5599999997, "total_impressions": 373092, "total_reach": 289633, "total_clicks": 8671, "total_link_clicks": 6525, "total_purchases": 188.0, "total_revenue": 10821470.0, "total_custom_conv": 24.0, "total_video_completions": 3747.0, "total_lpv": 1661.0, "total_atc": 1005.0, "total_ic": 276.0, "total_wa": 44.0};
+const DOW = [{"name": "Lunes", "spend": 23412.523999999998, "impressions": 12070.6, "cpm": 1939.6321641012044, "ctr": 1.680115321525028, "purchases": 3.6, "revenue": 170415.0, "custom_conv": 0.8}, {"name": "Martes", "spend": 26731.296000000002, "impressions": 13432.0, "cpm": 1990.1203097081598, "ctr": 1.8031566408576531, "purchases": 5.2, "revenue": 266581.0, "custom_conv": 0.8}, {"name": "Mi\u00e9rcoles", "spend": 26415.895, "impressions": 13256.5, "cpm": 1992.6749141930372, "ctr": 1.8179760872025046, "purchases": 4.5, "revenue": 248905.0, "custom_conv": 0.5}, {"name": "Jueves", "spend": 24552.405, "impressions": 11744.5, "cpm": 2090.5449359274553, "ctr": 1.8519306909617266, "purchases": 4.0, "revenue": 235602.5, "custom_conv": 0.25}, {"name": "Viernes", "spend": 24891.762499999997, "impressions": 10406.25, "cpm": 2392.001201201201, "ctr": 1.8354354354354354, "purchases": 11.0, "revenue": 742285.0, "custom_conv": 1.25}, {"name": "S\u00e1bado", "spend": 18232.142499999998, "impressions": 8395.75, "cpm": 2171.59187684245, "ctr": 2.030789387487717, "purchases": 8.0, "revenue": 398080.0, "custom_conv": 1.5}, {"name": "Domingo", "spend": 27060.727999999996, "impressions": 14073.4, "cpm": 1922.8280301846034, "ctr": 1.4495431096963065, "purchases": 6.8, "revenue": 427400.0, "custom_conv": 0.4}];
+const WEEKS = [{"label": "Sem 9", "spend": 18753.030000000002, "impressions": 11100, "clicks": 142, "link_clicks": 128, "purchases": 10.0, "revenue": 565170.0, "custom_conv": 0, "start": "2026-03-01"}, {"label": "Sem 10", "spend": 101982.41, "impressions": 58519, "clicks": 816, "link_clicks": 733, "purchases": 42.0, "revenue": 2948645.0, "custom_conv": 0, "start": "2026-03-02"}, {"label": "Sem 11", "spend": 199111.21999999997, "impressions": 93019, "clicks": 2478, "link_clicks": 1855, "purchases": 29.0, "revenue": 1370320.0, "custom_conv": 6.0, "start": "2026-03-09"}, {"label": "Sem 12", "spend": 197578.08000000002, "impressions": 94517, "clicks": 2502, "link_clicks": 1861, "purchases": 41.0, "revenue": 2035010.0, "custom_conv": 7.0, "start": "2026-03-16"}, {"label": "Sem 13", "spend": 191176.90999999997, "impressions": 90134, "clicks": 2174, "link_clicks": 1560, "purchases": 58.0, "revenue": 3606075.0, "custom_conv": 8.0, "start": "2026-03-23"}, {"label": "Sem 14", "spend": 53789.91, "impressions": 25803, "clicks": 559, "link_clicks": 388, "purchases": 8.0, "revenue": 296250.0, "custom_conv": 3.0, "start": "2026-03-30"}];
+
+Chart.defaults.color = '#8c7e72';
+Chart.defaults.borderColor = '#e8ddd4';
+Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.padding = 16;
+
+const dates = DATA.dates.map(d => d.slice(5));
+const campaigns = DATA.campaigns;
+
+new Chart(document.getElementById('chartSpend'), {
+  type: 'bar',
+  data: { labels: dates, datasets: campaigns.map(c => ({ label: c.label, data: c.daily.map(d => d.spend), backgroundColor: c.color + '99', borderColor: c.color, borderWidth: 1 })) },
+  options: { responsive: true, scales: { x: { stacked: true }, y: { stacked: true, ticks: { callback: v => '$' + (v/1000).toFixed(0) + 'k' } } }, plugins: { tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': $' + ctx.parsed.y.toLocaleString() } } } }
+});
+
+new Chart(document.getElementById('chartResults'), {
+  type: 'line',
+  data: { labels: dates, datasets: [
+    { label: 'Compras (Delivery)', data: campaigns.find(c => c.label === 'Delivery').daily.map(d => d.purchases), borderColor: '#45B7D1', backgroundColor: '#45B7D133', fill: true, tension: 0.3 },
+    { label: 'Reservas', data: campaigns.find(c => c.label === 'Reservas').daily.map(d => d.custom_conv), borderColor: '#FF6B6B', backgroundColor: '#FF6B6B33', fill: true, tension: 0.3 }
+  ] },
+  options: { responsive: true, scales: { y: { beginAtZero: true } } }
+});
+
+new Chart(document.getElementById('chartCPM'), {
+  type: 'line',
+  data: { labels: dates, datasets: campaigns.map(c => ({ label: c.label, data: c.daily.map(d => d.impressions > 0 ? (d.spend / d.impressions * 1000) : null), borderColor: c.color, tension: 0.3, pointRadius: 2, spanGaps: true })) },
+  options: { responsive: true, scales: { y: { ticks: { callback: v => '$' + v.toFixed(0) } } } }
+});
+
+new Chart(document.getElementById('chartCTR'), {
+  type: 'line',
+  data: { labels: dates, datasets: campaigns.map(c => ({ label: c.label, data: c.daily.map(d => d.impressions > 0 ? (d.link_clicks / d.impressions * 100) : null), borderColor: c.color, tension: 0.3, pointRadius: 2, spanGaps: true })) },
+  options: { responsive: true, scales: { y: { ticks: { callback: v => v.toFixed(1) + '%' } } } }
+});
+
+new Chart(document.getElementById('chartDOW'), {
+  type: 'bar',
+  data: { labels: DOW.map(d => d.name), datasets: [
+    { label: 'Gasto prom/día', data: DOW.map(d => d.spend), backgroundColor: '#FF6B6B99', borderColor: '#FF6B6B', borderWidth: 1, yAxisID: 'y' },
+    { label: 'CPM', data: DOW.map(d => d.cpm), borderColor: '#4ECDC4', type: 'line', tension: 0.3, yAxisID: 'y1', pointRadius: 4 }
+  ] },
+  options: { responsive: true, scales: { y: { ticks: { callback: v => '$' + (v/1000).toFixed(0) + 'k' } }, y1: { position: 'right', grid: { display: false }, ticks: { callback: v => '$' + v.toFixed(0) } } } }
+});
+
+new Chart(document.getElementById('chartWeekly'), {
+  type: 'bar',
+  data: { labels: WEEKS.map(w => w.label), datasets: [
+    { label: 'Inversión', data: WEEKS.map(w => w.spend), backgroundColor: '#A78BFA99', borderColor: '#A78BFA', borderWidth: 1, yAxisID: 'y' },
+    { label: 'Compras', data: WEEKS.map(w => w.purchases), borderColor: '#4ADE80', type: 'line', tension: 0.3, yAxisID: 'y1', pointRadius: 5 },
+    { label: 'Reservas', data: WEEKS.map(w => w.custom_conv), borderColor: '#FF6B6B', type: 'line', tension: 0.3, yAxisID: 'y1', pointRadius: 5 }
+  ] },
+  options: { responsive: true, scales: { y: { ticks: { callback: v => '$' + (v/1000).toFixed(0) + 'k' } }, y1: { position: 'right', grid: { display: false } } } }
+});
+
+const demoData = DATA.demographics;
+const ages = [...new Set(demoData.map(d => d.age))].sort();
+const genders = ['Mujeres', 'Hombres'];
+const genderColors = {'Mujeres': '#FF6B6B', 'Hombres': '#60A5FA'};
+
+new Chart(document.getElementById('chartDemo'), {
+  type: 'bar',
+  data: { labels: ages, datasets: genders.map(g => ({ label: g, data: ages.map(age => { const row = demoData.find(d => d.age === age && d.gender === g); return row ? row.spend : 0; }), backgroundColor: genderColors[g] + '99', borderColor: genderColors[g], borderWidth: 1 })) },
+  options: { responsive: true, scales: { y: { stacked: true, ticks: { callback: v => '$' + (v/1000).toFixed(0) + 'k' } }, x: { stacked: true } } }
+});
+
+const genderTotals = {};
+demoData.forEach(d => { genderTotals[d.gender] = (genderTotals[d.gender] || 0) + d.spend; });
+new Chart(document.getElementById('chartGender'), {
+  type: 'doughnut',
+  data: { labels: Object.keys(genderTotals), datasets: [{ data: Object.values(genderTotals), backgroundColor: ['#FF6B6B99', '#60A5FA99', '#9CA3AF99'] }] },
+  options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+});
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+</script>
+</body>
+</html>
